@@ -3,6 +3,7 @@ Use the Invoke virtual environment. No network listener, external repository or 
 """
 import json
 import os
+import stat
 from pathlib import Path
 import sys
 import tempfile
@@ -63,6 +64,20 @@ async def verify():
             print("Workflow",workflow["name"],workflow["author"])
         if target.resolve()!=sandbox/"nodes/invoke3d" or not (target/".git").is_dir():
             raise RuntimeError("Expected disposable local Git clone.")
+        # Invoke 7.0.1 delegates to rmtree without an onexc handler. Windows
+        # refuses to unlink Git's read-only clone files. Touch ONLY test copies.
+        if os.name == "nt":
+            folder=target/".git/objects/pack"
+            if folder.resolve()!=folder:
+                raise RuntimeError("Unexpected linked directory in the disposable clone")
+            for item in folder.glob("pack-*"):
+                if item.suffix not in {".idx",".pack",".rev"}:
+                    continue
+                if item.resolve()!=item or item.stat().st_nlink!=1:
+                    raise RuntimeError("Test Git files must not be linked")
+                if not item.stat().st_mode & stat.S_IWRITE:
+                    print("Windows workaround for disposable Git file",item.suffix)
+                    item.chmod(stat.S_IREAD | stat.S_IWRITE)
         removed=result(await client.delete(route+"/invoke3d"))
         assert not target.exists() and not result(await client.get(route+"/"))["node_packs"]
         for wid in ids:

@@ -12,15 +12,15 @@ Turn a single image into a 3D model, repaint a saved mesh, or open an offline in
 
 This release is for Windows users with the **external model files and compatible Python runtimes** described in [Setup](docs/SETUP.md). It reuses libraries in a portable ComfyUI-style installation. The pack does not start a ComfyUI server, install Python packages into Invoke or download weights. Check [model terms](CREDITS.md) before use. The optional UltraTex route uses a FLUX.2 Klein base 9B checkpoint under a non-commercial license.
 
-1. In Invoke, go to **Manage → Nodes → Add Nodes** and paste the repository URL below. Install as an Invoke administrator. Review the code first, including the bundled native extensions and [rebuild instructions](docs/BUILD.md).
+1. **Recommended on Windows** — use the packaged ZIP. Close Invoke. Extract the single **invoke3d** folder to Invoke's **nodes** directory. Check that **nodes/invoke3d/__init__.py** exists. Avoid a second copy with the same invocation IDs. Review the code and bundled native extensions before installation. See [rebuild instructions](docs/BUILD.md).
 2. Open the new **invoke3d** directory inside the Nodes directory shown by Invoke. Run **Configure.cmd** and choose your existing asset folder and DINOv2 Large location. Settings are private to the Windows profile. The pack loads without configured models and checks paths when a job starts.
-3. Open **3D Studio · Low VRAM** from the workflow library. Choose a single subject, set **3D viewer** to **Open on this PC** if desired, and click **Invoke**. Save the original gallery item to reopen or repaint it later.
+3. Start Invoke. Use **Workflow → … → Import from JSON** to select **workflows/3D Studio - Low VRAM.json**. Choose a single subject, set **3D viewer** to **Open on this PC** if desired, and click **Invoke**. Save the original gallery item to reopen or repaint it later.
+
+**Git option** — in Invoke, go to **Manage → Nodes → Add Nodes** and paste the Git URL below. This imports the templates automatically. Configure the installed folder as in step 2. Windows users should review the [Git removal note](docs/SETUP.md#troubleshooting-and-removal) before choosing this route.
 
 ~~~text
 https://github.com/AdianaLoveless/invoke3d.git
 ~~~
-
-For a ZIP installation, extract the single **invoke3d** folder into the Nodes directory with Invoke closed. Check that **invoke3d/__init__.py** is at the first level. Configure and restart Invoke. If you already have this pack, avoid installing a second copy with the same invocation IDs.
 
 ## What to expect
 
@@ -73,6 +73,6 @@ The offline viewer uses WebGL 2 in a separate browser tab. It needs no web servi
 
 ## Files and recovery
 
-The asset folder contains the named GLB, **Preview.png**, **Settings.json**, **Gallery.json**, and the enabled **BaseColor.png**, **Viewer.html** and raw GLB outputs. Settings records all options, stage times and warnings. If a texture worker fails after a new mesh is complete, the gallery keeps the clay result. Retry with Retexture. For a missing dependency, check the paths below or choose Reference or Off. Find logs under **outputs/3DStudio/_logs**.
+The asset folder contains the named GLB, **Preview.png**, **Settings.json**, **Gallery.json**, and the enabled **BaseColor.png**, **Viewer.html** and raw GLB outputs. Settings records all options, stage times and warnings. If a texture worker fails after a new mesh is complete, the gallery keeps the clay result. Retry with Retexture. For a missing dependency, run the setup check or choose Reference or Off. Find logs under **outputs/3DStudio/_logs**.
 
 See the [setup and recovery guide](docs/SETUP.md), [build and test instructions](docs/BUILD.md), [change log](CHANGELOG.md), [credits](CREDITS.md) and [GPL-3.0-only license](LICENSE).
