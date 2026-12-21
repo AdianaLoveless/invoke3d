@@ -1,0 +1,88 @@
+{
+  "name": "3D Studio · Open Viewer",
+  "author": "AdianaLoveless",
+  "version": "1.1.1",
+  "contact": "https://github.com/AdianaLoveless",
+  "description": "Inspect an existing 3D Studio model without generation.",
+  "tags": "3D, Direct3D, VecShape, UltraTex, texture, viewer, GLB, Low VRAM",
+  "notes": "3D Studio for Invoke by @AdianaLoveless. Use on the local Invoke PC. One worker runs at a time. ComfyUI can stay closed.",
+  "exposedFields": [],
+  "meta": {
+    "category": "user",
+    "version": "3.0.0"
+  },
+  "form": {
+    "elements": {
+      "container-studio3d": {
+        "id": "container-studio3d",
+        "type": "container",
+        "data": {
+          "layout": "column",
+          "children": [
+            "heading-view",
+            "text-intro",
+            "node-field-source_preview"
+          ]
+        }
+      },
+      "heading-view": {
+        "id": "heading-view",
+        "type": "heading",
+        "parentId": "container-studio3d",
+        "data": {
+          "content": "Open 3D viewer"
+        }
+      },
+      "text-intro": {
+        "id": "text-intro",
+        "type": "text",
+        "parentId": "container-studio3d",
+        "data": {
+          "content": "Drag the original three-view gallery preview here and click Invoke. The model opens in a separate browser tab on the local Invoke PC. Requires local administrator access in Invoke."
+        }
+      },
+      "node-field-source_preview": {
+        "id": "node-field-source_preview",
+        "type": "node-field",
+        "parentId": "container-studio3d",
+        "data": {
+          "fieldIdentifier": {
+            "nodeId": "8b915e1a-8a26-4542-9b3b-579a0d682e85",
+            "fieldName": "source_preview"
+          },
+          "showDescription": false
+        }
+      }
+    },
+    "rootElementId": "container-studio3d"
+  },
+  "nodes": [
+    {
+      "id": "8b915e1a-8a26-4542-9b3b-579a0d682e85",
+      "type": "invocation",
+      "position": {
+        "x": 240,
+        "y": 60
+      },
+      "data": {
+        "id": "8b915e1a-8a26-4542-9b3b-579a0d682e85",
+        "type": "studio3d_viewer",
+        "version": "1.1.1",
+        "nodePack": "invoke3d",
+        "label": "3D Studio · Open 3D Viewer",
+        "notes": "3D Studio for Invoke by @AdianaLoveless",
+        "inputs": {
+          "source_preview": {
+            "name": "source_preview",
+            "label": "Saved model preview",
+            "description": ""
+          }
+        },
+        "isOpen": true,
+        "isIntermediate": true,
+        "useCache": false
+      }
+    }
+  ],
+  "edges": []
+}

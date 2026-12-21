@@ -1,0 +1,528 @@
+{
+  "name": "3D Studio · Low VRAM",
+  "author": "AdianaLoveless",
+  "version": "1.1.1",
+  "contact": "https://github.com/AdianaLoveless",
+  "description": "Generate a mesh with VecShape and Direct3D V3 1.1, paint it with UltraTex and save an interactive viewer.",
+  "tags": "3D, Direct3D, VecShape, UltraTex, texture, viewer, GLB, Low VRAM",
+  "notes": "3D Studio for Invoke by @AdianaLoveless. Use on the local Invoke PC. One worker runs at a time. ComfyUI can stay closed.",
+  "exposedFields": [],
+  "meta": {
+    "category": "user",
+    "version": "3.0.0"
+  },
+  "form": {
+    "elements": {
+      "container-studio3d": {
+        "id": "container-studio3d",
+        "type": "container",
+        "data": {
+          "layout": "column",
+          "children": [
+            "heading-refs",
+            "text-intro",
+            "node-field-image",
+            "node-field-clay",
+            "node-field-name",
+            "node-field-detail",
+            "heading-paint",
+            "node-field-texture",
+            "node-field-atlas",
+            "node-field-viewer",
+            "text-output",
+            "divider-export",
+            "heading-export",
+            "node-field-background",
+            "node-field-target_faces",
+            "node-field-cleanup",
+            "node-field-save_raw",
+            "node-field-sharp_edges",
+            "divider-advanced",
+            "heading-advanced",
+            "node-field-shape_seed",
+            "node-field-refine_seed",
+            "node-field-shape_steps",
+            "node-field-refine_steps",
+            "node-field-texture_steps",
+            "node-field-texture_seed",
+            "node-field-color_match"
+          ]
+        }
+      },
+      "heading-refs": {
+        "id": "heading-refs",
+        "type": "heading",
+        "parentId": "container-studio3d",
+        "data": {
+          "content": "Image to GLB"
+        }
+      },
+      "text-intro": {
+        "id": "text-intro",
+        "type": "text",
+        "parentId": "container-studio3d",
+        "data": {
+          "content": "Choose one subject. The color image drives the mesh and texture. A clay reference only guides refinement."
+        }
+      },
+      "node-field-image": {
+        "id": "node-field-image",
+        "type": "node-field",
+        "parentId": "container-studio3d",
+        "data": {
+          "fieldIdentifier": {
+            "nodeId": "6c958e8d-e328-4899-b15a-af215ae413dd",
+            "fieldName": "image"
+          },
+          "showDescription": false
+        }
+      },
+      "node-field-clay": {
+        "id": "node-field-clay",
+        "type": "node-field",
+        "parentId": "container-studio3d",
+        "data": {
+          "fieldIdentifier": {
+            "nodeId": "6c958e8d-e328-4899-b15a-af215ae413dd",
+            "fieldName": "clay"
+          },
+          "showDescription": true
+        }
+      },
+      "node-field-name": {
+        "id": "node-field-name",
+        "type": "node-field",
+        "parentId": "container-studio3d",
+        "data": {
+          "fieldIdentifier": {
+            "nodeId": "6c958e8d-e328-4899-b15a-af215ae413dd",
+            "fieldName": "name"
+          },
+          "showDescription": false
+        }
+      },
+      "node-field-detail": {
+        "id": "node-field-detail",
+        "type": "node-field",
+        "parentId": "container-studio3d",
+        "data": {
+          "fieldIdentifier": {
+            "nodeId": "6c958e8d-e328-4899-b15a-af215ae413dd",
+            "fieldName": "detail"
+          },
+          "showDescription": true
+        }
+      },
+      "heading-paint": {
+        "id": "heading-paint",
+        "type": "heading",
+        "parentId": "container-studio3d",
+        "data": {
+          "content": "Texture and viewer"
+        }
+      },
+      "node-field-texture": {
+        "id": "node-field-texture",
+        "type": "node-field",
+        "parentId": "container-studio3d",
+        "data": {
+          "fieldIdentifier": {
+            "nodeId": "6c958e8d-e328-4899-b15a-af215ae413dd",
+            "fieldName": "texture"
+          },
+          "showDescription": true
+        }
+      },
+      "node-field-atlas": {
+        "id": "node-field-atlas",
+        "type": "node-field",
+        "parentId": "container-studio3d",
+        "data": {
+          "fieldIdentifier": {
+            "nodeId": "6c958e8d-e328-4899-b15a-af215ae413dd",
+            "fieldName": "atlas"
+          },
+          "showDescription": true
+        }
+      },
+      "node-field-viewer": {
+        "id": "node-field-viewer",
+        "type": "node-field",
+        "parentId": "container-studio3d",
+        "data": {
+          "fieldIdentifier": {
+            "nodeId": "6c958e8d-e328-4899-b15a-af215ae413dd",
+            "fieldName": "viewer"
+          },
+          "showDescription": true
+        }
+      },
+      "text-output": {
+        "id": "text-output",
+        "type": "text",
+        "parentId": "container-studio3d",
+        "data": {
+          "content": "Find the GLB in outputs/3DStudio. Keep the gallery preview to repaint or reopen the model."
+        }
+      },
+      "divider-export": {
+        "id": "divider-export",
+        "type": "divider",
+        "parentId": "container-studio3d"
+      },
+      "heading-export": {
+        "id": "heading-export",
+        "type": "heading",
+        "parentId": "container-studio3d",
+        "data": {
+          "content": "Mesh export"
+        }
+      },
+      "node-field-background": {
+        "id": "node-field-background",
+        "type": "node-field",
+        "parentId": "container-studio3d",
+        "data": {
+          "fieldIdentifier": {
+            "nodeId": "6c958e8d-e328-4899-b15a-af215ae413dd",
+            "fieldName": "background"
+          },
+          "showDescription": true
+        }
+      },
+      "node-field-target_faces": {
+        "id": "node-field-target_faces",
+        "type": "node-field",
+        "parentId": "container-studio3d",
+        "data": {
+          "fieldIdentifier": {
+            "nodeId": "6c958e8d-e328-4899-b15a-af215ae413dd",
+            "fieldName": "target_faces"
+          },
+          "showDescription": true,
+          "settings": {
+            "type": "integer-field-config",
+            "component": "number-input",
+            "showShuffle": false
+          }
+        }
+      },
+      "node-field-cleanup": {
+        "id": "node-field-cleanup",
+        "type": "node-field",
+        "parentId": "container-studio3d",
+        "data": {
+          "fieldIdentifier": {
+            "nodeId": "6c958e8d-e328-4899-b15a-af215ae413dd",
+            "fieldName": "cleanup"
+          },
+          "showDescription": false
+        }
+      },
+      "node-field-save_raw": {
+        "id": "node-field-save_raw",
+        "type": "node-field",
+        "parentId": "container-studio3d",
+        "data": {
+          "fieldIdentifier": {
+            "nodeId": "6c958e8d-e328-4899-b15a-af215ae413dd",
+            "fieldName": "save_raw"
+          },
+          "showDescription": false
+        }
+      },
+      "node-field-sharp_edges": {
+        "id": "node-field-sharp_edges",
+        "type": "node-field",
+        "parentId": "container-studio3d",
+        "data": {
+          "fieldIdentifier": {
+            "nodeId": "6c958e8d-e328-4899-b15a-af215ae413dd",
+            "fieldName": "sharp_edges"
+          },
+          "showDescription": false
+        }
+      },
+      "divider-advanced": {
+        "id": "divider-advanced",
+        "type": "divider",
+        "parentId": "container-studio3d"
+      },
+      "heading-advanced": {
+        "id": "heading-advanced",
+        "type": "heading",
+        "parentId": "container-studio3d",
+        "data": {
+          "content": "Sampling"
+        }
+      },
+      "node-field-shape_seed": {
+        "id": "node-field-shape_seed",
+        "type": "node-field",
+        "parentId": "container-studio3d",
+        "data": {
+          "fieldIdentifier": {
+            "nodeId": "6c958e8d-e328-4899-b15a-af215ae413dd",
+            "fieldName": "shape_seed"
+          },
+          "showDescription": false,
+          "settings": {
+            "type": "integer-field-config",
+            "component": "number-input",
+            "showShuffle": false
+          }
+        }
+      },
+      "node-field-refine_seed": {
+        "id": "node-field-refine_seed",
+        "type": "node-field",
+        "parentId": "container-studio3d",
+        "data": {
+          "fieldIdentifier": {
+            "nodeId": "6c958e8d-e328-4899-b15a-af215ae413dd",
+            "fieldName": "refine_seed"
+          },
+          "showDescription": false,
+          "settings": {
+            "type": "integer-field-config",
+            "component": "number-input",
+            "showShuffle": false
+          }
+        }
+      },
+      "node-field-shape_steps": {
+        "id": "node-field-shape_steps",
+        "type": "node-field",
+        "parentId": "container-studio3d",
+        "data": {
+          "fieldIdentifier": {
+            "nodeId": "6c958e8d-e328-4899-b15a-af215ae413dd",
+            "fieldName": "shape_steps"
+          },
+          "showDescription": false,
+          "settings": {
+            "type": "integer-field-config",
+            "component": "number-input",
+            "showShuffle": false
+          }
+        }
+      },
+      "node-field-refine_steps": {
+        "id": "node-field-refine_steps",
+        "type": "node-field",
+        "parentId": "container-studio3d",
+        "data": {
+          "fieldIdentifier": {
+            "nodeId": "6c958e8d-e328-4899-b15a-af215ae413dd",
+            "fieldName": "refine_steps"
+          },
+          "showDescription": false,
+          "settings": {
+            "type": "integer-field-config",
+            "component": "number-input",
+            "showShuffle": false
+          }
+        }
+      },
+      "node-field-texture_steps": {
+        "id": "node-field-texture_steps",
+        "type": "node-field",
+        "parentId": "container-studio3d",
+        "data": {
+          "fieldIdentifier": {
+            "nodeId": "6c958e8d-e328-4899-b15a-af215ae413dd",
+            "fieldName": "texture_steps"
+          },
+          "showDescription": false,
+          "settings": {
+            "type": "integer-field-config",
+            "component": "number-input",
+            "showShuffle": false
+          }
+        }
+      },
+      "node-field-texture_seed": {
+        "id": "node-field-texture_seed",
+        "type": "node-field",
+        "parentId": "container-studio3d",
+        "data": {
+          "fieldIdentifier": {
+            "nodeId": "6c958e8d-e328-4899-b15a-af215ae413dd",
+            "fieldName": "texture_seed"
+          },
+          "showDescription": false,
+          "settings": {
+            "type": "integer-field-config",
+            "component": "number-input",
+            "showShuffle": false
+          }
+        }
+      },
+      "node-field-color_match": {
+        "id": "node-field-color_match",
+        "type": "node-field",
+        "parentId": "container-studio3d",
+        "data": {
+          "fieldIdentifier": {
+            "nodeId": "6c958e8d-e328-4899-b15a-af215ae413dd",
+            "fieldName": "color_match"
+          },
+          "showDescription": true,
+          "settings": {
+            "type": "integer-field-config",
+            "component": "number-input",
+            "showShuffle": false
+          }
+        }
+      }
+    },
+    "rootElementId": "container-studio3d"
+  },
+  "nodes": [
+    {
+      "id": "6c958e8d-e328-4899-b15a-af215ae413dd",
+      "type": "invocation",
+      "position": {
+        "x": 240,
+        "y": 60
+      },
+      "data": {
+        "id": "6c958e8d-e328-4899-b15a-af215ae413dd",
+        "type": "studio3d_image_to_mesh",
+        "version": "1.1.1",
+        "nodePack": "invoke3d",
+        "label": "3D Studio · Image to GLB",
+        "notes": "3D Studio for Invoke by @AdianaLoveless",
+        "inputs": {
+          "image": {
+            "name": "image",
+            "label": "Color image",
+            "description": ""
+          },
+          "clay": {
+            "name": "clay",
+            "label": "Clay reference (optional)",
+            "description": "Match the framing and camera angle of the color image."
+          },
+          "name": {
+            "name": "name",
+            "label": "Asset name",
+            "description": "",
+            "value": "Sculpt"
+          },
+          "detail": {
+            "name": "detail",
+            "label": "Refinement",
+            "description": "Start at 1024. Choose 1536 for the original workflow’s highest detail.",
+            "value": "1024"
+          },
+          "texture": {
+            "name": "texture",
+            "label": "Texturing",
+            "description": "UltraTex paints from multiple angles. Reference uses the color image on CPU.",
+            "value": "UltraTex"
+          },
+          "atlas": {
+            "name": "atlas",
+            "label": "Texture size",
+            "description": "The GLB embeds the full color map. The viewer uses a lighter copy.",
+            "value": "2048"
+          },
+          "viewer": {
+            "name": "viewer",
+            "label": "3D viewer",
+            "description": "Choose Open on this PC for a separate browser tab or open Viewer.html in the export folder.",
+            "value": "Save"
+          },
+          "background": {
+            "name": "background",
+            "label": "Background",
+            "description": "Auto preserves transparency or removes the background with BiRefNet.",
+            "value": "Auto"
+          },
+          "target_faces": {
+            "name": "target_faces",
+            "label": "Target triangles",
+            "description": "Use zero to skip simplification.",
+            "value": 2000000
+          },
+          "cleanup": {
+            "name": "cleanup",
+            "label": "Clean mesh",
+            "description": "",
+            "value": true
+          },
+          "save_raw": {
+            "name": "save_raw",
+            "label": "Keep raw GLB",
+            "description": "",
+            "value": false
+          },
+          "sharp_edges": {
+            "name": "sharp_edges",
+            "label": "Sharp edges",
+            "description": "",
+            "value": false
+          },
+          "shape_seed": {
+            "name": "shape_seed",
+            "label": "Shape seed",
+            "description": "",
+            "value": 42
+          },
+          "refine_seed": {
+            "name": "refine_seed",
+            "label": "Refinement seed",
+            "description": "",
+            "value": 2026
+          },
+          "shape_steps": {
+            "name": "shape_steps",
+            "label": "Shape steps",
+            "description": "",
+            "value": 50
+          },
+          "refine_steps": {
+            "name": "refine_steps",
+            "label": "Steps per refinement level",
+            "description": "",
+            "value": 8
+          },
+          "texture_steps": {
+            "name": "texture_steps",
+            "label": "UltraTex steps",
+            "description": "",
+            "value": 6
+          },
+          "texture_seed": {
+            "name": "texture_seed",
+            "label": "Texture seed",
+            "description": "",
+            "value": 0
+          },
+          "color_match": {
+            "name": "color_match",
+            "label": "Match source colors (%)",
+            "description": "Set to zero to keep UltraTex’s original palette.",
+            "value": 60
+          },
+          "board": {
+            "name": "board",
+            "label": "",
+            "description": "",
+            "value": "auto"
+          },
+          "metadata": {
+            "name": "metadata",
+            "label": "",
+            "description": ""
+          }
+        },
+        "isOpen": true,
+        "isIntermediate": false,
+        "useCache": false
+      }
+    }
+  ],
+  "edges": []
+}

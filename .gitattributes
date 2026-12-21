@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.dll binary
+*.png binary
+*.webp binary
+workers/meshoptimizer/* -text

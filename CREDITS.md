@@ -1,0 +1,21 @@
+# Credits
+
+**3D Studio for Invoke** is an independent community integration led and maintained by [@AdianaLoveless](https://github.com/AdianaLoveless). The project brings low-memory image-to-mesh generation, retexturing and an offline 3D viewer together in InvokeAI. OpenAI Codex assisted with implementation, testing and documentation.
+
+For attribution, use **3D Studio for Invoke by @AdianaLoveless** and link to [the project repository](https://github.com/AdianaLoveless/invoke3d). The workflow author, About panel, run metadata and GLB software generator identify the integration. The software credit does not attribute anyone else's input art or generated model to the developer.
+
+## Inspiration and components
+
+- [PixelArtistry's Direct3D V3 workflow](https://github.com/pixelartistry/PixelArtistry-Direct3D-V3) inspired the sequence and low-memory goals. The workflow JSON here was built for Invoke. The original sample artwork and graph are excluded.
+- [InvokeAI](https://github.com/invoke-ai/InvokeAI) supplies the host, queue, gallery and workflow editor. This is a separately maintained community project.
+- DreamTech and collaborators developed [VecShape](https://github.com/DreamTechAI/VecShape) and [Direct3D V3](https://github.com/DreamTechAI/Direct3D-V3). Thanks to Mostafa Awad and contributors for the [VecShape](https://github.com/Mstafa-awad/VecShape-ComfyUI-nodes) and [Direct3D 1.1](https://github.com/Mstafa-awad/ComfyUI-Direct3D-V3-1.1-comfyui_nodes) adapters. Their [VecShape](workers/vecshape_LICENSE.txt) and [Direct3D adapter](workers/refine_LICENSE.txt) notices are preserved.
+- [UltraTex](https://github.com/yiboz2001/UltraTex) by Yibo Zhang and collaborators, with [UltraTex Modular](https://github.com/Mstafa-awad/UltraTex-ComfyUI-nodes) by Mostafa Awad and contributors. The texture workers call separately installed camera, conditioning, sampling, sparse attention and baking code. See that installation's GPL-3.0 license and THIRD_PARTY_NOTICES.md.
+- The [background-removal architecture](workers/birefnet_standalone.py) is adapted from [ComfyUI's BiRefNet implementation](https://github.com/Comfy-Org/ComfyUI/blob/main/comfy/background_removal/birefnet.py). It was changed to use plain PyTorch layers and SDPA. See the [GPL notice](workers/LICENSE-BiRefNet.txt) and [BiRefNet research](https://github.com/ZhengPeng7/BiRefNet).
+- Arseny Kapoulkine's [meshoptimizer 1.0](https://github.com/zeux/meshoptimizer/tree/v1.0) provides the display simplifier. The [MIT notice](workers/proxy_LICENSE.txt), [source](workers/meshoptimizer/) and [build command](workers/proxy_build.cmd) are included.
+- The included [trefoil generator](examples/make_demo.py) creates a procedural viewer demonstration. No reference photos, third-party sample meshes or pretrained weights were used for that illustration.
+
+## Licenses
+
+This pack's integration code is provided under [GNU GPL version 3 only](LICENSE). Included third-party code keeps its own notices. All three native libraries have source and rebuild instructions in this repository. See [Building and testing](docs/BUILD.md).
+
+The license for this repository does not grant rights to external models, input art or third-party packages. Review each publisher's terms before use. In particular, the neural texture preset uses the [FLUX.2 Klein base 9B model](https://huggingface.co/black-forest-labs/FLUX.2-klein-base-9B/blob/main/LICENSE.md) under a non-commercial license. Review [Meta's DINOv3 terms](https://github.com/facebookresearch/dinov3/blob/main/LICENSE.md) for refinement. [Setup](docs/SETUP.md) lists the separate dependencies and weight sources. No model weights are distributed here.

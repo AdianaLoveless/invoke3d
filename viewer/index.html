@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>3D Studio</title>
+<style>@@STYLE@@</style>
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Zm0 10v10M3 7l9 5 9-5M7.5 4.5l9 5V14"/></symbol>
+ <symbol id="folder" viewBox="0 0 24 24"><path d="M2 18V6a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v1H6l-3 9h16l3-9"/></symbol>
+ <symbol id="camera" viewBox="0 0 24 24"><path d="M5 7h2l2-3h6l2 3h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></symbol>
+ <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></symbol>
+ <symbol id="tune" viewBox="0 0 24 24"><path d="M4 7h4m4 0h8M4 17h9m4 0h3"/><circle cx="10" cy="7" r="2.3"/><circle cx="15" cy="17" r="2.3"/></symbol>
+ <symbol id="reset" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></symbol>
+ <symbol id="spin" viewBox="0 0 24 24"><path d="M10 4h4l4 7H6l4-7Zm9 6c6 4 1 8-7 8S-1 14 5 10m5 5 3 3-3 3"/></symbol>
+ <symbol id="grid" viewBox="0 0 24 24"><path d="M7 5h10l5 14H2Zm-2 5h14M4 14h16M11 5 9 19m4-14 2 14"/></symbol>
+ <symbol id="save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+</svg>
+<header>
+ <button type="button" class="brand" id="about" aria-label="About 3D Studio" title="About 3D Studio by @AdianaLoveless">
+  <svg><use href="#cube"/></svg><span>3D Studio<small>by @AdianaLoveless</small></span>
+ </button>
+ <div class="filename" id="asset">Model viewer</div>
+ <div class="actions">
+  <input id="file" type="file" accept=".glb,model/gltf-binary" hidden>
+  <button id="open" class="main" title="Open a 3D Studio GLB" aria-label="Open GLB"><svg><use href="#folder"/></svg><span>Open GLB</span></button>
+  <button id="capture" title="Save the current view as PNG" aria-label="Save PNG"><svg><use href="#camera"/></svg></button>
+  <button id="full" title="Full screen" aria-label="Full screen"><svg><use href="#expand"/></svg></button>
+  <button id="panel" title="Show or hide settings" aria-expanded="true" aria-controls="sidebar" aria-label="Settings"><svg><use href="#tune"/></svg></button>
+ </div>
+</header>
+<main>
+ <section id="stage" aria-label="3D viewport">
+  <canvas id="scene" tabindex="0" aria-label="Drag to orbit, right-drag to pan, scroll to zoom. Arrow keys rotate, F resets."></canvas>
+  <div id="modelInfo"><span id="technique"></span><small id="summary"></small></div>
+  <canvas id="axis" width="172" height="172" aria-hidden="true"></canvas>
+  <nav id="views" aria-label="Camera">
+   <button data-view="front">Front</button><button data-view="side">Side</button><button data-view="back">Back</button><button data-view="top">Top</button>
+   <i></i>
+   <button id="rotate" title="Auto orbit (Space)" aria-pressed="false" aria-label="Auto orbit"><svg><use href="#spin"/></svg></button>
+   <button id="resetView" title="Reset view (F)" aria-label="Reset view"><svg><use href="#reset"/></svg></button>
+  </nav>
+  <div id="empty"><div class="loader"></div><h1>Preparing the model</h1><p></p></div>
+  <div id="toast" role="status" hidden></div>
+  <div id="drop" hidden>Drop a 3D Studio GLB here</div>
+ </section>
+ <aside id="sidebar" aria-label="Display settings">
+  <section>
+   <h2>Surface</h2>
+   <div class="swatches" role="group" aria-label="Surface">
+    <button data-mode="0"><span id="paint" class="ball"></span>Texture</button>
+    <button data-mode="1"><span class="ball clay"></span>Clay</button>
+    <button data-mode="2"><span class="ball wire"></span>Wire</button>
+   </div>
+  </section>
+  <section class="lighting">
+   <h2>Lighting</h2>
+   <div class="segment" role="group" aria-label="Lighting">
+    <button data-light="0" aria-pressed="true">Studio</button><button data-light="1">Rim</button><button data-light="2">Unlit</button>
+   </div>
+   <label for="az">Direction <output id="azVal">−35°</output></label>
+   <input id="az" type="range" min="-180" max="180" value="-35">
+   <label for="ex">Exposure <output id="exVal">0.0</output></label>
+   <input id="ex" type="range" min="-15" max="15" value="0">
+  </section>
+  <section>
+   <h2>Backdrop</h2>
+   <div class="surround">
+    <div class="dots" role="group" aria-label="Background">
+     <button data-bg="0" aria-pressed="true" aria-label="Slate" title="Slate"></button>
+     <button data-bg="1" aria-label="Graphite" title="Graphite"></button>
+     <button data-bg="2" aria-label="Pearl" title="Pearl"></button>
+    </div>
+    <button id="floor" aria-pressed="true"><svg><use href="#grid"/></svg>Grid</button>
+   </div>
+  </section>
+  <section id="mapSection" hidden>
+   <h2>Base color</h2>
+   <div class="assetRow">
+    <button id="mapPreview" title="Inspect texture" aria-label="Inspect texture"><img alt="Texture atlas"></button>
+    <div id="mapSize"></div>
+    <button id="saveMap" title="Save base color" aria-label="Save base color"><svg><use href="#save"/></svg></button>
+   </div>
+  </section>
+  <section class="facts">
+   <h2>Geometry</h2>
+   <dl>
+    <div id="exportCount"><dt>Export triangles</dt><dd id="total"></dd></div>
+    <div><dt>On screen</dt><dd id="shown"></dd></div>
+   </dl>
+  </section>
+  <small id="hint">Drag to orbit &nbsp; · &nbsp; Scroll to zoom<br>Right-drag to pan &nbsp; · &nbsp; F to reset</small>
+ </aside>
+</main>
+<dialog id="aboutDialog" aria-labelledby="aboutTitle">
+ <div class="textureHeader"><span id="aboutTitle">3D Studio for Invoke</span>
+  <button id="closeAbout" aria-label="Close credits"><svg><use href="#close"/></svg></button>
+ </div>
+ <div class="credits">
+  <strong>@AdianaLoveless</strong>
+  <p>Project lead and maintainer · 1.1.1</p>
+  <p>github.com/AdianaLoveless/invoke3d</p>
+  <p>Based on a PixelArtistry workflow. Uses DreamTech’s VecShape and Direct3D V3, UltraTex and the community adapters by Mostafa Awad and contributors.</p>
+  <p>Display simplification by meshoptimizer. See CREDITS.md for licenses and acknowledgments.</p>
+ </div>
+</dialog>
+<dialog id="uvDialog">
+ <div class="textureHeader">Base color<button id="closeMap" aria-label="Close"><svg><use href="#close"/></svg></button></div>
+ <img alt="UV base color texture">
+</dialog>
+<script id="metadata" type="application/json">@@INFO@@</script>
+<script id="embedded" type="application/octet-stream">@@MODEL@@</script>
+<script>@@SCRIPT@@</script>
+</body></html>

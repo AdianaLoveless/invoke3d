@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite this Invoke integration and credit the underlying model and library authors separately."
+type: software
+title: "3D Studio for Invoke"
+authors:
+  - name: "AdianaLoveless"
+    website: "https://github.com/AdianaLoveless"
+version: "1.1.1"
+repository-code: "https://github.com/AdianaLoveless/invoke3d"
+license: GPL-3.0-only
+keywords:
+  - InvokeAI
+  - image-to-3D
+  - texturing
+  - low-VRAM
+  - WebGL

@@ -1,0 +1,302 @@
+{
+  "name": "3D Studio · Retexture",
+  "author": "AdianaLoveless",
+  "version": "1.1.1",
+  "contact": "https://github.com/AdianaLoveless",
+  "description": "Repaint a previous Studio export without running VecShape or Direct3D.",
+  "tags": "3D, Direct3D, VecShape, UltraTex, texture, viewer, GLB, Low VRAM",
+  "notes": "3D Studio for Invoke by @AdianaLoveless. Use on the local Invoke PC. One worker runs at a time. ComfyUI can stay closed.",
+  "exposedFields": [],
+  "meta": {
+    "category": "user",
+    "version": "3.0.0"
+  },
+  "form": {
+    "elements": {
+      "container-studio3d": {
+        "id": "container-studio3d",
+        "type": "container",
+        "data": {
+          "layout": "column",
+          "children": [
+            "heading-previous",
+            "text-intro",
+            "node-field-source_preview",
+            "node-field-image",
+            "node-field-name",
+            "heading-paint",
+            "node-field-texture",
+            "node-field-atlas",
+            "node-field-viewer",
+            "text-output",
+            "node-field-background",
+            "node-field-texture_steps",
+            "node-field-texture_seed",
+            "node-field-color_match"
+          ]
+        }
+      },
+      "heading-previous": {
+        "id": "heading-previous",
+        "type": "heading",
+        "parentId": "container-studio3d",
+        "data": {
+          "content": "Retexture a model"
+        }
+      },
+      "text-intro": {
+        "id": "text-intro",
+        "type": "text",
+        "parentId": "container-studio3d",
+        "data": {
+          "content": "Drag a saved three-view preview from the gallery. The original GLB stays intact. Choose a matching color reference below."
+        }
+      },
+      "node-field-source_preview": {
+        "id": "node-field-source_preview",
+        "type": "node-field",
+        "parentId": "container-studio3d",
+        "data": {
+          "fieldIdentifier": {
+            "nodeId": "aa69143c-8820-4f45-8bff-0d3596f1cc61",
+            "fieldName": "source_preview"
+          },
+          "showDescription": false
+        }
+      },
+      "node-field-image": {
+        "id": "node-field-image",
+        "type": "node-field",
+        "parentId": "container-studio3d",
+        "data": {
+          "fieldIdentifier": {
+            "nodeId": "aa69143c-8820-4f45-8bff-0d3596f1cc61",
+            "fieldName": "image"
+          },
+          "showDescription": false
+        }
+      },
+      "node-field-name": {
+        "id": "node-field-name",
+        "type": "node-field",
+        "parentId": "container-studio3d",
+        "data": {
+          "fieldIdentifier": {
+            "nodeId": "aa69143c-8820-4f45-8bff-0d3596f1cc61",
+            "fieldName": "name"
+          },
+          "showDescription": false
+        }
+      },
+      "heading-paint": {
+        "id": "heading-paint",
+        "type": "heading",
+        "parentId": "container-studio3d",
+        "data": {
+          "content": "Texture and viewer"
+        }
+      },
+      "node-field-texture": {
+        "id": "node-field-texture",
+        "type": "node-field",
+        "parentId": "container-studio3d",
+        "data": {
+          "fieldIdentifier": {
+            "nodeId": "aa69143c-8820-4f45-8bff-0d3596f1cc61",
+            "fieldName": "texture"
+          },
+          "showDescription": true
+        }
+      },
+      "node-field-atlas": {
+        "id": "node-field-atlas",
+        "type": "node-field",
+        "parentId": "container-studio3d",
+        "data": {
+          "fieldIdentifier": {
+            "nodeId": "aa69143c-8820-4f45-8bff-0d3596f1cc61",
+            "fieldName": "atlas"
+          },
+          "showDescription": true
+        }
+      },
+      "node-field-viewer": {
+        "id": "node-field-viewer",
+        "type": "node-field",
+        "parentId": "container-studio3d",
+        "data": {
+          "fieldIdentifier": {
+            "nodeId": "aa69143c-8820-4f45-8bff-0d3596f1cc61",
+            "fieldName": "viewer"
+          },
+          "showDescription": true
+        }
+      },
+      "text-output": {
+        "id": "text-output",
+        "type": "text",
+        "parentId": "container-studio3d",
+        "data": {
+          "content": "Find the GLB in outputs/3DStudio. Keep the gallery preview to repaint or reopen the model."
+        }
+      },
+      "node-field-background": {
+        "id": "node-field-background",
+        "type": "node-field",
+        "parentId": "container-studio3d",
+        "data": {
+          "fieldIdentifier": {
+            "nodeId": "aa69143c-8820-4f45-8bff-0d3596f1cc61",
+            "fieldName": "background"
+          },
+          "showDescription": false
+        }
+      },
+      "node-field-texture_steps": {
+        "id": "node-field-texture_steps",
+        "type": "node-field",
+        "parentId": "container-studio3d",
+        "data": {
+          "fieldIdentifier": {
+            "nodeId": "aa69143c-8820-4f45-8bff-0d3596f1cc61",
+            "fieldName": "texture_steps"
+          },
+          "showDescription": false,
+          "settings": {
+            "type": "integer-field-config",
+            "component": "number-input",
+            "showShuffle": false
+          }
+        }
+      },
+      "node-field-texture_seed": {
+        "id": "node-field-texture_seed",
+        "type": "node-field",
+        "parentId": "container-studio3d",
+        "data": {
+          "fieldIdentifier": {
+            "nodeId": "aa69143c-8820-4f45-8bff-0d3596f1cc61",
+            "fieldName": "texture_seed"
+          },
+          "showDescription": false,
+          "settings": {
+            "type": "integer-field-config",
+            "component": "number-input",
+            "showShuffle": false
+          }
+        }
+      },
+      "node-field-color_match": {
+        "id": "node-field-color_match",
+        "type": "node-field",
+        "parentId": "container-studio3d",
+        "data": {
+          "fieldIdentifier": {
+            "nodeId": "aa69143c-8820-4f45-8bff-0d3596f1cc61",
+            "fieldName": "color_match"
+          },
+          "showDescription": true,
+          "settings": {
+            "type": "integer-field-config",
+            "component": "number-input",
+            "showShuffle": false
+          }
+        }
+      }
+    },
+    "rootElementId": "container-studio3d"
+  },
+  "nodes": [
+    {
+      "id": "aa69143c-8820-4f45-8bff-0d3596f1cc61",
+      "type": "invocation",
+      "position": {
+        "x": 240,
+        "y": 60
+      },
+      "data": {
+        "id": "aa69143c-8820-4f45-8bff-0d3596f1cc61",
+        "type": "studio3d_repaint",
+        "version": "1.1.1",
+        "nodePack": "invoke3d",
+        "label": "3D Studio · Retexture a Model",
+        "notes": "3D Studio for Invoke by @AdianaLoveless",
+        "inputs": {
+          "source_preview": {
+            "name": "source_preview",
+            "label": "Saved model preview",
+            "description": ""
+          },
+          "image": {
+            "name": "image",
+            "label": "Color image",
+            "description": ""
+          },
+          "name": {
+            "name": "name",
+            "label": "Asset name",
+            "description": "",
+            "value": "Repaint"
+          },
+          "texture": {
+            "name": "texture",
+            "label": "Texturing",
+            "description": "UltraTex paints from multiple angles. Reference uses the color image on CPU.",
+            "value": "UltraTex"
+          },
+          "atlas": {
+            "name": "atlas",
+            "label": "Texture size",
+            "description": "The GLB embeds the full color map. The viewer uses a lighter copy.",
+            "value": "2048"
+          },
+          "viewer": {
+            "name": "viewer",
+            "label": "3D viewer",
+            "description": "Choose Open on this PC for a separate browser tab or open Viewer.html in the export folder.",
+            "value": "Save"
+          },
+          "background": {
+            "name": "background",
+            "label": "Background",
+            "description": "",
+            "value": "Auto"
+          },
+          "texture_steps": {
+            "name": "texture_steps",
+            "label": "UltraTex steps",
+            "description": "",
+            "value": 6
+          },
+          "texture_seed": {
+            "name": "texture_seed",
+            "label": "Texture seed",
+            "description": "",
+            "value": 0
+          },
+          "color_match": {
+            "name": "color_match",
+            "label": "Match source colors (%)",
+            "description": "Set to zero to keep UltraTex’s original palette.",
+            "value": 60
+          },
+          "board": {
+            "name": "board",
+            "label": "",
+            "description": "",
+            "value": "auto"
+          },
+          "metadata": {
+            "name": "metadata",
+            "label": "",
+            "description": ""
+          }
+        },
+        "isOpen": true,
+        "isIntermediate": false,
+        "useCache": false
+      }
+    }
+  ],
+  "edges": []
+}
