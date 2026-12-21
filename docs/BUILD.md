@@ -28,6 +28,19 @@ These versions describe a working installation. Avoid installing them into Invok
 
 The texture workers use the private interpreter for Triton and also look for GGUF and camera libraries in the portable interpreter's site-packages. See [Setup](SETUP.md) for directories.
 
+## What was measured in 1.2
+
+These are separate local checks on the 8 GB RTX 4060. Each time covers the listed stages only. Inputs, occupied voxels, concurrent applications and compiled kernel caches all affect performance.
+
+| Check | Settings | Result |
+| --- | --- | --- |
+| Invoke queue, four-view sheet | Auto chose Low VRAM. Pixal3D and eight-step Direct3D at 512, CPU WTiVo, one million triangles, saved raw mesh and viewer | 270 seconds of worker time. The final edge audit found zero bad edges and zero collapsed triangles. |
+| Staged single and four-view refinement | 512, 15 LCM steps, INT8 checkpoints, FP16 compute | 68 and 242 seconds respectively. |
+| Staged single-view cascade | Two steps each at 512, 1024 and 1536 | 134 seconds, 7.91 million raw triangles, 2,602 MiB peak PyTorch allocation. This abbreviated test checks the stage transitions. |
+| Ten-view UltraTex repaint | Separate one-million-triangle WTiVo model, 1024 × 1024 images, three-step setting, 2048 × 2048 base color | 201 seconds including the display proxy. The resulting GLB retained one million triangles. |
+
+The 1536 cascade and ten-view checks used shorter sampling schedules than the corresponding templates. A PyTorch allocation figure excludes other programs and GPU driver usage. The 10–12, 16 and 24+ GB profile choices were tested with simulated memory readings. The original BF16 Direct3D set and a complete Qwen Image 2.1 editor were unavailable for end-to-end verification. The CPU relief path and the Qwen VAE were tested separately.
+
 ## Run tests
 
 From the repository root, substitute your Invoke and asset locations. The integration checks expect a configured pack with the external dependencies in place. The first two tests only need the Invoke interpreter. The Node Manager test needs a committed local Git checkout named **invoke3d**. It uses an isolated temporary database, checks the imported workflow authors and removes only its own disposable clone. On Windows it clears the read-only flag on the test clone's private Git pack files before removal. See the [removal note](SETUP.md#troubleshooting-and-removal). No Git hosting service is contacted.

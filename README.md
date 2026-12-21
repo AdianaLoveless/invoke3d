@@ -22,7 +22,7 @@ This release is for Windows users with the **external model files and compatible
 
 Use a full, unobstructed subject against a simple background. A transparent PNG can bypass background removal. An optional clay image guides refinement. For an accurate back or side shape, supply a turnaround. A single reference leaves unseen surfaces to the model.
 
-On one RTX 4060 8 GB, the six-view reference run with 1024 refinement, a 2048 map and two million triangles took about 12 minutes. Whole-card use reached 6,099 MiB in three-second samples. Actual peak memory can vary by input and system. The package includes compiled Windows x64 workers. Other platforms and smaller GPUs are untested.
+On one RTX 4060 8 GB, the earlier six-view reference run with 1024 refinement, a 2048 map and two million triangles took about 12 minutes. Whole-card use reached 6,099 MiB in three-second samples. See the [1.2 test results](docs/BUILD.md#what-was-measured-in-12) for four-view generation and ten-view painting. Actual peak memory can vary by input and system. The package includes compiled Windows x64 workers. Other platforms and smaller GPUs are untested.
 
 ## Workflows
 
