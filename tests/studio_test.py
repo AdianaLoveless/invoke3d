@@ -137,7 +137,7 @@ class StudioTests(unittest.TestCase):
         self.assertEqual((folder/info["model"]).read_bytes(),self.model.read_bytes())
         self.assertFalse(info["textured"])
         self.assertIsNone(info["base_color"])
-        self.assertIn("Clay saved",info["warnings"][0])
+        self.assertTrue(any("Clay saved" in note for note in info["warnings"]))
 
     def test_repaint_failure_does_not_publish(self):
         before=self.model.read_bytes()

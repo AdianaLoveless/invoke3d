@@ -39,5 +39,30 @@ with tempfile.TemporaryDirectory(dir=here) as tmp:
         for i in range(6):
             assert np.all(views.images[i].read()==(51*i if i in active else 255))
             assert np.all(views.masks[i].read()==(i in active))
+from ultra_flux import Klein
+
+
+class Weights:
+    reads = 0
+
+    def get(self, name, rows):
+        assert name.endswith(".weight")
+        self.reads += 1
+        tensor = torch.arange(16, dtype=torch.float32).reshape(4, 4)
+        return tensor if rows is None else tensor[rows].clone()
+
+
+# Simulate a GPU cache with room for exactly two partial projections.
+# A repeated projection must not evict a latched one or use a different slice.
+model = Klein.__new__(Klein)
+model.base, model.pairs, model.cached, model.cache_bytes = Weights(), {}, {}, 64
+first = model._weight("linear1", slice(0, 2))
+second = model._weight("linear1", slice(2, 4))
+assert not torch.equal(first, second) and model.cache_bytes == 0 and model.base.reads == 2
+assert model._weight("linear1", slice(0, 2)) is first
+assert model._weight("linear1", slice(2, 4)) is second
+assert model._weight("linear1") is not model._weight("linear1")
+assert model.base.reads == 4 and len(model.cached) == 2
 assert 'comfy' not in sys.modules and not torch.cuda.is_initialized()
+print('PASS bounded weight cache, distinct slices and streaming when full')
 print('PASS: six canonical cameras, four active guided cameras, blank tiles, mask indexing and colors')

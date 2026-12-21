@@ -32,7 +32,7 @@ class RoutingTests(unittest.TestCase):
                 pipeline.run(
                     Image.new("RGB", (96, 96), "blue"),
                     Image.new("RGB", (96, 96), "gray") if use_clay else None,
-                    pipeline.Options(resolution=level, save_raw=True),
+                    pipeline.Options(resolution=level, save_raw=True, profile="Low VRAM"),
                     output,
                 )
             self.assertEqual([f.name for f in Path(output).iterdir()], ["_logs"])

@@ -2,7 +2,7 @@
 
 ## Windows x64 CPU extensions
 
-The three prebuilt DLLs in **workers** run as part of separate workers. Review their code before installing. To build local replacements use Visual Studio Build Tools with the MSVC x64 C++ toolchain and Windows SDK. Start in a separate working clone and stop active 3D jobs first. The commands write DLLs into the clone. Temporary compiler files go to the Windows temp directory.
+The three prebuilt DLLs in **workers** run as part of separate workers. Review their code before installing. To build local replacements use Visual Studio Build Tools with the MSVC x64 C++ toolchain and Windows SDK. Start in a separate working clone and stop active 3D jobs first. The commands write DLLs into the clone. Temporary compiler files go to the Windows temp directory. WTiVo uses its own external binaries.
 
 ~~~powershell
 .\workers\mesh_build.cmd
@@ -41,6 +41,12 @@ $direct = Join-Path $assets 'custom_nodes\ComfyUI-Direct3D-V3-1.1-comfyui_nodes\
 & $invoke -I -B -X utf8 .\tests\studio_test.py
 & $invoke -I -B -X utf8 .\tests\pipeline_test.py
 & $invoke -I -B -X utf8 .\tests\routing_test.py
+& $invoke -I -B -X utf8 .\tests\profiles_test.py
+& $invoke -I -B -X utf8 .\tests\multiview_test.py
+& $invoke -I -B -X utf8 .\tests\clay_test.py
+& $portable -s -B -X utf8 .\tests\coarse_test.py
+& $portable -s -B -X utf8 .\tests\watertight_test.py --root $assets
+& $portable -s -B -X utf8 .\tests\watertight_audit_test.py
 & $portable -s -B -X utf8 .\workers\mesh_test.py
 & $portable -s -B -X utf8 .\workers\texture_test.py
 & $portable -s -B -X utf8 .\workers\vecshape_test.py $assets
@@ -50,6 +56,8 @@ $direct = Join-Path $assets 'custom_nodes\ComfyUI-Direct3D-V3-1.1-comfyui_nodes\
 & $direct -I -B -X utf8 .\tests\ultra_layout_test.py $assets
 & $invoke -I -B -X utf8 .\tests\manager_test.py
 ~~~
+
+The tests include simulated VRAM conditions, four-camera routing, API validation, real CPU WTiVo repair and GLB edge checks. They do not benchmark every GPU. Run **examples/build_workflows.py** to regenerate the eight JSON templates after changing their definitions. See the [coarse worker notes](COARSE.md) for dependencies and numerical checks.
 
 ## Try the offline viewer
 

@@ -5,6 +5,7 @@ import argparse
 import ctypes as ct
 import json
 import math
+import os
 from pathlib import Path
 import struct
 import sys
@@ -78,7 +79,7 @@ def _glb(path, vertices, faces, normals=None):
         views.append({"buffer": 0, "byteOffset": size, "byteLength": arr.nbytes, "target": 34963 if i == 1 else 34962})
         size += arr.nbytes
     doc = {
-        "asset": {"version": "2.0", "generator": "3D Studio for Invoke 1.1.1 by @AdianaLoveless"},
+        "asset": {"version": "2.0", "generator": "3D Studio for Invoke 1.2.0 by @AdianaLoveless"},
         "scene": 0, "scenes": [{"nodes": [0]}], "nodes": [{"name": path.stem, "mesh": 0}],
         "meshes": [{"name": path.stem, "primitives": [{"attributes": attrs, "indices": 1, "material": 0}]}],
         "materials": [{"name": "Clay", "pbrMetallicRoughness": {
@@ -129,6 +130,10 @@ def run(config: dict[str, Any]):
 
     path, out, preview = (Path(config[k]).resolve() for k in ("mesh", "out", "preview"))
     raw = Path(config["raw_out"]).resolve() if config.get("raw_out") else None
+    audit = config.get("audit")
+    audit = Path(audit).resolve() if isinstance(audit, (str, os.PathLike)) and audit else None
+    if audit is not None and audit in (path, out, preview, raw):
+        raise ValueError("Use a distinct file for the mesh audit report.")
     if out.suffix.lower() != ".glb" or preview.suffix.lower() != ".png" or (
         raw and (raw == out or raw.suffix.lower() != ".glb")
     ) or path.suffix.lower() != ".npz":
@@ -155,6 +160,13 @@ def run(config: dict[str, Any]):
         _preview(preview, dll, handle)
     finally:
         dll.mesh_free(handle)
+    if audit is not None:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from watertight_audit import audit_glb
+
+        print("MESH Checking the saved surface", flush=True)
+        report = audit_glb(out, audit)
+        print(f"MESH Audit {json.dumps(report)}", flush=True)
     print(f"RESULT {out}", flush=True)
 
 

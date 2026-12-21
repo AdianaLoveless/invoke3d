@@ -1,11 +1,11 @@
 {
   "name": "3D Studio · Low VRAM",
   "author": "AdianaLoveless",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "contact": "https://github.com/AdianaLoveless",
-  "description": "Generate a mesh with VecShape and Direct3D V3 1.1, paint it with UltraTex and save an interactive viewer.",
-  "tags": "3D, Direct3D, VecShape, UltraTex, texture, viewer, GLB, Low VRAM",
-  "notes": "3D Studio for Invoke by @AdianaLoveless. Use on the local Invoke PC. One worker runs at a time. ComfyUI can stay closed.",
+  "description": "Start with one complete subject. The low-memory preset uses VecShape, 1024 refinement and six texture views.",
+  "tags": "3D, Direct3D, VecShape, TRELLIS.2, Pixal3D, UltraTex, WTiVo, GLB, Low VRAM",
+  "notes": "3D Studio for Invoke by @AdianaLoveless. Runs locally. ComfyUI can stay closed.",
   "exposedFields": [],
   "meta": {
     "category": "user",
@@ -19,50 +19,77 @@
         "data": {
           "layout": "column",
           "children": [
-            "heading-refs",
-            "text-intro",
+            "heading-0",
+            "text-0",
+            "node-field-source_mode",
             "node-field-image",
-            "node-field-clay",
+            "node-field-profile",
+            "divider-1",
+            "heading-1",
             "node-field-name",
             "node-field-detail",
-            "heading-paint",
+            "node-field-watertight",
+            "node-field-target_faces",
+            "divider-2",
+            "heading-2",
+            "text-2",
             "node-field-texture",
             "node-field-atlas",
             "node-field-viewer",
-            "text-output",
-            "divider-export",
-            "heading-export",
+            "divider-3",
+            "heading-3",
+            "node-field-clay",
             "node-field-background",
-            "node-field-target_faces",
+            "node-field-sampler",
+            "node-field-refine_steps",
+            "node-field-weights",
+            "node-field-coarse_detail",
             "node-field-cleanup",
             "node-field-save_raw",
             "node-field-sharp_edges",
-            "divider-advanced",
-            "heading-advanced",
+            "divider-4",
+            "heading-4",
             "node-field-shape_seed",
             "node-field-refine_seed",
             "node-field-shape_steps",
-            "node-field-refine_steps",
             "node-field-texture_steps",
             "node-field-texture_seed",
-            "node-field-color_match"
+            "node-field-color_match",
+            "divider-5",
+            "heading-5",
+            "text-5",
+            "node-field-left",
+            "node-field-back",
+            "node-field-right"
           ]
         }
       },
-      "heading-refs": {
-        "id": "heading-refs",
+      "heading-0": {
+        "id": "heading-0",
         "type": "heading",
         "parentId": "container-studio3d",
         "data": {
-          "content": "Image to GLB"
+          "content": "References"
         }
       },
-      "text-intro": {
-        "id": "text-intro",
+      "text-0": {
+        "id": "text-0",
         "type": "text",
         "parentId": "container-studio3d",
         "data": {
-          "content": "Choose one subject. The color image drives the mesh and texture. A clay reference only guides refinement."
+          "content": "Start with one complete subject. The low-memory preset uses VecShape, 1024 refinement and six texture views."
+        }
+      },
+      "node-field-source_mode": {
+        "id": "node-field-source_mode",
+        "type": "node-field",
+        "parentId": "container-studio3d",
+        "data": {
+          "fieldIdentifier": {
+            "nodeId": "5c2b459b-5216-5b4a-b54c-c334ccab5ae0",
+            "fieldName": "source_mode"
+          },
+          "showDescription": false
         }
       },
       "node-field-image": {
@@ -71,22 +98,35 @@
         "parentId": "container-studio3d",
         "data": {
           "fieldIdentifier": {
-            "nodeId": "6c958e8d-e328-4899-b15a-af215ae413dd",
+            "nodeId": "5c2b459b-5216-5b4a-b54c-c334ccab5ae0",
             "fieldName": "image"
           },
           "showDescription": false
         }
       },
-      "node-field-clay": {
-        "id": "node-field-clay",
+      "node-field-profile": {
+        "id": "node-field-profile",
         "type": "node-field",
         "parentId": "container-studio3d",
         "data": {
           "fieldIdentifier": {
-            "nodeId": "6c958e8d-e328-4899-b15a-af215ae413dd",
-            "fieldName": "clay"
+            "nodeId": "5c2b459b-5216-5b4a-b54c-c334ccab5ae0",
+            "fieldName": "profile"
           },
           "showDescription": true
+        }
+      },
+      "divider-1": {
+        "id": "divider-1",
+        "type": "divider",
+        "parentId": "container-studio3d"
+      },
+      "heading-1": {
+        "id": "heading-1",
+        "type": "heading",
+        "parentId": "container-studio3d",
+        "data": {
+          "content": "Mesh"
         }
       },
       "node-field-name": {
@@ -95,7 +135,7 @@
         "parentId": "container-studio3d",
         "data": {
           "fieldIdentifier": {
-            "nodeId": "6c958e8d-e328-4899-b15a-af215ae413dd",
+            "nodeId": "5c2b459b-5216-5b4a-b54c-c334ccab5ae0",
             "fieldName": "name"
           },
           "showDescription": false
@@ -107,18 +147,60 @@
         "parentId": "container-studio3d",
         "data": {
           "fieldIdentifier": {
-            "nodeId": "6c958e8d-e328-4899-b15a-af215ae413dd",
+            "nodeId": "5c2b459b-5216-5b4a-b54c-c334ccab5ae0",
             "fieldName": "detail"
           },
           "showDescription": true
         }
       },
-      "heading-paint": {
-        "id": "heading-paint",
+      "node-field-watertight": {
+        "id": "node-field-watertight",
+        "type": "node-field",
+        "parentId": "container-studio3d",
+        "data": {
+          "fieldIdentifier": {
+            "nodeId": "5c2b459b-5216-5b4a-b54c-c334ccab5ae0",
+            "fieldName": "watertight"
+          },
+          "showDescription": true
+        }
+      },
+      "node-field-target_faces": {
+        "id": "node-field-target_faces",
+        "type": "node-field",
+        "parentId": "container-studio3d",
+        "data": {
+          "fieldIdentifier": {
+            "nodeId": "5c2b459b-5216-5b4a-b54c-c334ccab5ae0",
+            "fieldName": "target_faces"
+          },
+          "showDescription": true,
+          "settings": {
+            "type": "integer-field-config",
+            "component": "number-input",
+            "showShuffle": false
+          }
+        }
+      },
+      "divider-2": {
+        "id": "divider-2",
+        "type": "divider",
+        "parentId": "container-studio3d"
+      },
+      "heading-2": {
+        "id": "heading-2",
         "type": "heading",
         "parentId": "container-studio3d",
         "data": {
-          "content": "Texture and viewer"
+          "content": "Color and viewer"
+        }
+      },
+      "text-2": {
+        "id": "text-2",
+        "type": "text",
+        "parentId": "container-studio3d",
+        "data": {
+          "content": "Find the GLB and any saved viewer in outputs/3DStudio. Keep the original gallery preview to repaint or reopen it."
         }
       },
       "node-field-texture": {
@@ -127,7 +209,7 @@
         "parentId": "container-studio3d",
         "data": {
           "fieldIdentifier": {
-            "nodeId": "6c958e8d-e328-4899-b15a-af215ae413dd",
+            "nodeId": "5c2b459b-5216-5b4a-b54c-c334ccab5ae0",
             "fieldName": "texture"
           },
           "showDescription": true
@@ -139,10 +221,10 @@
         "parentId": "container-studio3d",
         "data": {
           "fieldIdentifier": {
-            "nodeId": "6c958e8d-e328-4899-b15a-af215ae413dd",
+            "nodeId": "5c2b459b-5216-5b4a-b54c-c334ccab5ae0",
             "fieldName": "atlas"
           },
-          "showDescription": true
+          "showDescription": false
         }
       },
       "node-field-viewer": {
@@ -151,31 +233,35 @@
         "parentId": "container-studio3d",
         "data": {
           "fieldIdentifier": {
-            "nodeId": "6c958e8d-e328-4899-b15a-af215ae413dd",
+            "nodeId": "5c2b459b-5216-5b4a-b54c-c334ccab5ae0",
             "fieldName": "viewer"
           },
           "showDescription": true
         }
       },
-      "text-output": {
-        "id": "text-output",
-        "type": "text",
-        "parentId": "container-studio3d",
-        "data": {
-          "content": "Find the GLB in outputs/3DStudio. Keep the gallery preview to repaint or reopen the model."
-        }
-      },
-      "divider-export": {
-        "id": "divider-export",
+      "divider-3": {
+        "id": "divider-3",
         "type": "divider",
         "parentId": "container-studio3d"
       },
-      "heading-export": {
-        "id": "heading-export",
+      "heading-3": {
+        "id": "heading-3",
         "type": "heading",
         "parentId": "container-studio3d",
         "data": {
-          "content": "Mesh export"
+          "content": "Refinement and cleanup"
+        }
+      },
+      "node-field-clay": {
+        "id": "node-field-clay",
+        "type": "node-field",
+        "parentId": "container-studio3d",
+        "data": {
+          "fieldIdentifier": {
+            "nodeId": "5c2b459b-5216-5b4a-b54c-c334ccab5ae0",
+            "fieldName": "clay"
+          },
+          "showDescription": true
         }
       },
       "node-field-background": {
@@ -184,27 +270,63 @@
         "parentId": "container-studio3d",
         "data": {
           "fieldIdentifier": {
-            "nodeId": "6c958e8d-e328-4899-b15a-af215ae413dd",
+            "nodeId": "5c2b459b-5216-5b4a-b54c-c334ccab5ae0",
             "fieldName": "background"
           },
           "showDescription": true
         }
       },
-      "node-field-target_faces": {
-        "id": "node-field-target_faces",
+      "node-field-sampler": {
+        "id": "node-field-sampler",
         "type": "node-field",
         "parentId": "container-studio3d",
         "data": {
           "fieldIdentifier": {
-            "nodeId": "6c958e8d-e328-4899-b15a-af215ae413dd",
-            "fieldName": "target_faces"
+            "nodeId": "5c2b459b-5216-5b4a-b54c-c334ccab5ae0",
+            "fieldName": "sampler"
           },
-          "showDescription": true,
+          "showDescription": true
+        }
+      },
+      "node-field-refine_steps": {
+        "id": "node-field-refine_steps",
+        "type": "node-field",
+        "parentId": "container-studio3d",
+        "data": {
+          "fieldIdentifier": {
+            "nodeId": "5c2b459b-5216-5b4a-b54c-c334ccab5ae0",
+            "fieldName": "refine_steps"
+          },
+          "showDescription": false,
           "settings": {
             "type": "integer-field-config",
             "component": "number-input",
             "showShuffle": false
           }
+        }
+      },
+      "node-field-weights": {
+        "id": "node-field-weights",
+        "type": "node-field",
+        "parentId": "container-studio3d",
+        "data": {
+          "fieldIdentifier": {
+            "nodeId": "5c2b459b-5216-5b4a-b54c-c334ccab5ae0",
+            "fieldName": "weights"
+          },
+          "showDescription": true
+        }
+      },
+      "node-field-coarse_detail": {
+        "id": "node-field-coarse_detail",
+        "type": "node-field",
+        "parentId": "container-studio3d",
+        "data": {
+          "fieldIdentifier": {
+            "nodeId": "5c2b459b-5216-5b4a-b54c-c334ccab5ae0",
+            "fieldName": "coarse_detail"
+          },
+          "showDescription": true
         }
       },
       "node-field-cleanup": {
@@ -213,10 +335,10 @@
         "parentId": "container-studio3d",
         "data": {
           "fieldIdentifier": {
-            "nodeId": "6c958e8d-e328-4899-b15a-af215ae413dd",
+            "nodeId": "5c2b459b-5216-5b4a-b54c-c334ccab5ae0",
             "fieldName": "cleanup"
           },
-          "showDescription": false
+          "showDescription": true
         }
       },
       "node-field-save_raw": {
@@ -225,10 +347,10 @@
         "parentId": "container-studio3d",
         "data": {
           "fieldIdentifier": {
-            "nodeId": "6c958e8d-e328-4899-b15a-af215ae413dd",
+            "nodeId": "5c2b459b-5216-5b4a-b54c-c334ccab5ae0",
             "fieldName": "save_raw"
           },
-          "showDescription": false
+          "showDescription": true
         }
       },
       "node-field-sharp_edges": {
@@ -237,23 +359,23 @@
         "parentId": "container-studio3d",
         "data": {
           "fieldIdentifier": {
-            "nodeId": "6c958e8d-e328-4899-b15a-af215ae413dd",
+            "nodeId": "5c2b459b-5216-5b4a-b54c-c334ccab5ae0",
             "fieldName": "sharp_edges"
           },
-          "showDescription": false
+          "showDescription": true
         }
       },
-      "divider-advanced": {
-        "id": "divider-advanced",
+      "divider-4": {
+        "id": "divider-4",
         "type": "divider",
         "parentId": "container-studio3d"
       },
-      "heading-advanced": {
-        "id": "heading-advanced",
+      "heading-4": {
+        "id": "heading-4",
         "type": "heading",
         "parentId": "container-studio3d",
         "data": {
-          "content": "Sampling"
+          "content": "Seeds and sampling"
         }
       },
       "node-field-shape_seed": {
@@ -262,7 +384,7 @@
         "parentId": "container-studio3d",
         "data": {
           "fieldIdentifier": {
-            "nodeId": "6c958e8d-e328-4899-b15a-af215ae413dd",
+            "nodeId": "5c2b459b-5216-5b4a-b54c-c334ccab5ae0",
             "fieldName": "shape_seed"
           },
           "showDescription": false,
@@ -279,7 +401,7 @@
         "parentId": "container-studio3d",
         "data": {
           "fieldIdentifier": {
-            "nodeId": "6c958e8d-e328-4899-b15a-af215ae413dd",
+            "nodeId": "5c2b459b-5216-5b4a-b54c-c334ccab5ae0",
             "fieldName": "refine_seed"
           },
           "showDescription": false,
@@ -296,27 +418,10 @@
         "parentId": "container-studio3d",
         "data": {
           "fieldIdentifier": {
-            "nodeId": "6c958e8d-e328-4899-b15a-af215ae413dd",
+            "nodeId": "5c2b459b-5216-5b4a-b54c-c334ccab5ae0",
             "fieldName": "shape_steps"
           },
-          "showDescription": false,
-          "settings": {
-            "type": "integer-field-config",
-            "component": "number-input",
-            "showShuffle": false
-          }
-        }
-      },
-      "node-field-refine_steps": {
-        "id": "node-field-refine_steps",
-        "type": "node-field",
-        "parentId": "container-studio3d",
-        "data": {
-          "fieldIdentifier": {
-            "nodeId": "6c958e8d-e328-4899-b15a-af215ae413dd",
-            "fieldName": "refine_steps"
-          },
-          "showDescription": false,
+          "showDescription": true,
           "settings": {
             "type": "integer-field-config",
             "component": "number-input",
@@ -330,7 +435,7 @@
         "parentId": "container-studio3d",
         "data": {
           "fieldIdentifier": {
-            "nodeId": "6c958e8d-e328-4899-b15a-af215ae413dd",
+            "nodeId": "5c2b459b-5216-5b4a-b54c-c334ccab5ae0",
             "fieldName": "texture_steps"
           },
           "showDescription": false,
@@ -347,7 +452,7 @@
         "parentId": "container-studio3d",
         "data": {
           "fieldIdentifier": {
-            "nodeId": "6c958e8d-e328-4899-b15a-af215ae413dd",
+            "nodeId": "5c2b459b-5216-5b4a-b54c-c334ccab5ae0",
             "fieldName": "texture_seed"
           },
           "showDescription": false,
@@ -364,7 +469,7 @@
         "parentId": "container-studio3d",
         "data": {
           "fieldIdentifier": {
-            "nodeId": "6c958e8d-e328-4899-b15a-af215ae413dd",
+            "nodeId": "5c2b459b-5216-5b4a-b54c-c334ccab5ae0",
             "fieldName": "color_match"
           },
           "showDescription": true,
@@ -374,35 +479,99 @@
             "showShuffle": false
           }
         }
+      },
+      "divider-5": {
+        "id": "divider-5",
+        "type": "divider",
+        "parentId": "container-studio3d"
+      },
+      "heading-5": {
+        "id": "heading-5",
+        "type": "heading",
+        "parentId": "container-studio3d",
+        "data": {
+          "content": "Separate images only"
+        }
+      },
+      "text-5": {
+        "id": "text-5",
+        "type": "text",
+        "parentId": "container-studio3d",
+        "data": {
+          "content": "For Pixal3D, use front, left, back, right. Read sheets left to right, then top to bottom. For separate images, put the front in the color field."
+        }
+      },
+      "node-field-left": {
+        "id": "node-field-left",
+        "type": "node-field",
+        "parentId": "container-studio3d",
+        "data": {
+          "fieldIdentifier": {
+            "nodeId": "5c2b459b-5216-5b4a-b54c-c334ccab5ae0",
+            "fieldName": "left"
+          },
+          "showDescription": false
+        }
+      },
+      "node-field-back": {
+        "id": "node-field-back",
+        "type": "node-field",
+        "parentId": "container-studio3d",
+        "data": {
+          "fieldIdentifier": {
+            "nodeId": "5c2b459b-5216-5b4a-b54c-c334ccab5ae0",
+            "fieldName": "back"
+          },
+          "showDescription": false
+        }
+      },
+      "node-field-right": {
+        "id": "node-field-right",
+        "type": "node-field",
+        "parentId": "container-studio3d",
+        "data": {
+          "fieldIdentifier": {
+            "nodeId": "5c2b459b-5216-5b4a-b54c-c334ccab5ae0",
+            "fieldName": "right"
+          },
+          "showDescription": false
+        }
       }
     },
     "rootElementId": "container-studio3d"
   },
   "nodes": [
     {
-      "id": "6c958e8d-e328-4899-b15a-af215ae413dd",
+      "id": "5c2b459b-5216-5b4a-b54c-c334ccab5ae0",
       "type": "invocation",
       "position": {
         "x": 240,
         "y": 60
       },
       "data": {
-        "id": "6c958e8d-e328-4899-b15a-af215ae413dd",
+        "id": "5c2b459b-5216-5b4a-b54c-c334ccab5ae0",
         "type": "studio3d_image_to_mesh",
-        "version": "1.1.1",
+        "version": "1.2.0",
         "nodePack": "invoke3d",
         "label": "3D Studio · Image to GLB",
         "notes": "3D Studio for Invoke by @AdianaLoveless",
         "inputs": {
+          "source_mode": {
+            "name": "source_mode",
+            "label": "Base mesh and views",
+            "description": "",
+            "value": "VecShape"
+          },
           "image": {
             "name": "image",
-            "label": "Color image",
+            "label": "Color image or sheet",
             "description": ""
           },
-          "clay": {
-            "name": "clay",
-            "label": "Clay reference (optional)",
-            "description": "Match the framing and camera angle of the color image."
+          "profile": {
+            "name": "profile",
+            "label": "GPU profile",
+            "description": "Auto checks total and free memory after Invoke releases cached models.",
+            "value": "Low VRAM"
           },
           "name": {
             "name": "name",
@@ -413,55 +582,90 @@
           "detail": {
             "name": "detail",
             "label": "Refinement",
-            "description": "Start at 1024. Choose 1536 for the original workflow’s highest detail.",
+            "description": "Each grid includes the smaller stages. Base mesh only skips Direct3D.",
             "value": "1024"
+          },
+          "watertight": {
+            "name": "watertight",
+            "label": "Watertight · WTiVo",
+            "description": "Use WTiVo instead of Clean mesh. Low VRAM uses the CPU solver.",
+            "value": false
+          },
+          "target_faces": {
+            "name": "target_faces",
+            "label": "Target triangles",
+            "description": "Approximate limit after cleanup. Set zero to keep all triangles.",
+            "value": 2000000
           },
           "texture": {
             "name": "texture",
             "label": "Texturing",
-            "description": "UltraTex paints from multiple angles. Reference uses the color image on CPU.",
+            "description": "Reference uses CPU projection. UltraTex generates extra camera views for base color.",
             "value": "UltraTex"
           },
           "atlas": {
             "name": "atlas",
             "label": "Texture size",
-            "description": "The GLB embeds the full color map. The viewer uses a lighter copy.",
+            "description": "",
             "value": "2048"
           },
           "viewer": {
             "name": "viewer",
             "label": "3D viewer",
-            "description": "Choose Open on this PC for a separate browser tab or open Viewer.html in the export folder.",
+            "description": "Save writes Viewer.html. Open also launches the viewer on this PC.",
             "value": "Save"
+          },
+          "clay": {
+            "name": "clay",
+            "label": "Clay reference (optional)",
+            "description": "Use the same pose and framing, or leave empty."
           },
           "background": {
             "name": "background",
             "label": "Background",
-            "description": "Auto preserves transparency or removes the background with BiRefNet.",
+            "description": "Auto keeps existing transparency or separates the subject with BiRefNet.",
             "value": "Auto"
           },
-          "target_faces": {
-            "name": "target_faces",
-            "label": "Target triangles",
-            "description": "Use zero to skip simplification.",
-            "value": 2000000
+          "sampler": {
+            "name": "sampler",
+            "label": "Direct3D sampling",
+            "description": "Use Staged at 15 steps or Efficient at 8. For the Max detail route use Efficient with 20 steps and keep the raw GLB.",
+            "value": "worker"
+          },
+          "refine_steps": {
+            "name": "refine_steps",
+            "label": "Steps per refinement level",
+            "description": "",
+            "value": 8
+          },
+          "weights": {
+            "name": "weights",
+            "label": "Direct3D checkpoints",
+            "description": "Auto uses a complete BF16 set for Staged sampling on Full Quality or higher. Otherwise it uses INT8.",
+            "value": "auto"
+          },
+          "coarse_detail": {
+            "name": "coarse_detail",
+            "label": "TRELLIS.2 / Pixal3D base grid",
+            "description": "Auto fits the starting grid to available VRAM. VecShape stays at 512.",
+            "value": "Auto"
           },
           "cleanup": {
             "name": "cleanup",
             "label": "Clean mesh",
-            "description": "",
+            "description": "Reconstruct the surface on CPU when WTiVo is off.",
             "value": true
           },
           "save_raw": {
             "name": "save_raw",
             "label": "Keep raw GLB",
-            "description": "",
+            "description": "Save the dense unpainted geometry before repair and reduction.",
             "value": false
           },
           "sharp_edges": {
             "name": "sharp_edges",
             "label": "Sharp edges",
-            "description": "",
+            "description": "Use dual contouring during refinement.",
             "value": false
           },
           "shape_seed": {
@@ -478,15 +682,9 @@
           },
           "shape_steps": {
             "name": "shape_steps",
-            "label": "Shape steps",
-            "description": "",
+            "label": "VecShape steps",
+            "description": "Only applies to VecShape.",
             "value": 50
-          },
-          "refine_steps": {
-            "name": "refine_steps",
-            "label": "Steps per refinement level",
-            "description": "",
-            "value": 8
           },
           "texture_steps": {
             "name": "texture_steps",
@@ -503,8 +701,23 @@
           "color_match": {
             "name": "color_match",
             "label": "Match source colors (%)",
-            "description": "Set to zero to keep UltraTex’s original palette.",
+            "description": "Set zero to keep the generated palette.",
             "value": 60
+          },
+          "left": {
+            "name": "left",
+            "label": "Left view",
+            "description": ""
+          },
+          "back": {
+            "name": "back",
+            "label": "Back view",
+            "description": ""
+          },
+          "right": {
+            "name": "right",
+            "label": "Right view",
+            "description": ""
           },
           "board": {
             "name": "board",
@@ -518,7 +731,7 @@
             "description": ""
           }
         },
-        "isOpen": true,
+        "isOpen": false,
         "isIntermediate": false,
         "useCache": false
       }

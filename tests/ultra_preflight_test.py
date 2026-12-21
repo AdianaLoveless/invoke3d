@@ -19,11 +19,14 @@ root=Path(sys.argv[1])
 paths=ultra_neural.check_weights(root)
 assert len(paths)==5
 gb=SimpleNamespace(plan=SimpleNamespace(sample_size=512))
-for bad in (dict(seed=-1),dict(seed=2**63),dict(seed=True),dict(steps=True),dict(steps=0),dict(steps=101),dict(denoise=0),dict(denoise=0.55),dict(keep_masks=True)):
+invalid = (dict(seed=-1), dict(seed=2**63), dict(seed=True), dict(steps=True), dict(steps=0), dict(steps=101),
+           dict(denoise=0), dict(denoise=0.55), dict(keep_masks=True), dict(limit_mib=5375), dict(limit_mib=17409),
+           dict(cache_mib=-1), dict(cache_mib=True), dict(cache_mib=1), dict(limit_mib=7168, cache_mib=1793))
+for bad in invalid:
     try:
         ultra_neural.generate_views(root,gb,None,None,**bad)
     except ValueError:
         continue
     raise AssertionError(bad)
 assert 'torch' not in sys.modules and 'comfy' not in sys.modules
-print('Offline missing-files diagnostics and 9 invalid settings passed before GPU/model imports.')
+print(f'Offline missing-files diagnostics and {len(invalid)} invalid settings passed before GPU/model imports.')

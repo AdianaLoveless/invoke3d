@@ -4,7 +4,7 @@ import os
 from pathlib import Path
 
 AUTHOR = "AdianaLoveless"
-VERSION = "1.1.1"
+VERSION = "1.2.0"
 PACK = Path(__file__).resolve().parent
 REFINER = "ComfyUI-Direct3D-V3-1.1-comfyui_nodes"
 
@@ -38,7 +38,8 @@ def settings(data):
         root = root / "ComfyUI"
     dino = absolute(data["dinov2"], "dinov2") if data.get("dinov2") else root / "models/facebook/dinov2-large"
     cache = absolute(data["cache"], "cache") if data.get("cache") else user_dir() / "cache"
-    return dict(root=root, dino=dino, cache=cache)
+    qwen = absolute(data["qwen"], "qwen") if data.get("qwen") else root / "models"
+    return dict(root=root, dino=dino, cache=cache, qwen=qwen)
 
 
 def read_settings():

@@ -5,7 +5,7 @@ title: "3D Studio for Invoke"
 authors:
   - name: "AdianaLoveless"
     website: "https://github.com/AdianaLoveless"
-version: "1.1.1"
+version: "1.2.0"
 repository-code: "https://github.com/AdianaLoveless/invoke3d"
 license: GPL-3.0-only
 keywords:
@@ -13,4 +13,8 @@ keywords:
   - image-to-3D
   - texturing
   - low-VRAM
+  - TRELLIS.2
+  - Pixal3D
+  - multiview
+  - WTiVo
   - WebGL

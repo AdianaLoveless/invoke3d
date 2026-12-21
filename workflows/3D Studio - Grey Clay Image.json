@@ -1,0 +1,267 @@
+{
+  "name": "3D Studio · Grey Clay Image",
+  "author": "AdianaLoveless",
+  "version": "1.2.0",
+  "contact": "https://github.com/AdianaLoveless",
+  "description": "Make a same-angle reference. In a mesh workflow, select the original as Color and this result as Clay reference.",
+  "tags": "3D, clay, relief, Qwen, Direct3D",
+  "notes": "3D Studio for Invoke by @AdianaLoveless. Runs locally. ComfyUI can stay closed.",
+  "exposedFields": [],
+  "meta": {
+    "category": "user",
+    "version": "3.0.0"
+  },
+  "form": {
+    "elements": {
+      "container-studio3d": {
+        "id": "container-studio3d",
+        "type": "container",
+        "data": {
+          "layout": "column",
+          "children": [
+            "heading-0",
+            "text-0",
+            "node-field-image",
+            "node-field-method",
+            "node-field-size",
+            "divider-1",
+            "heading-1",
+            "node-field-strength",
+            "divider-2",
+            "heading-2",
+            "text-2",
+            "node-field-profile",
+            "node-field-steps",
+            "node-field-seed"
+          ]
+        }
+      },
+      "heading-0": {
+        "id": "heading-0",
+        "type": "heading",
+        "parentId": "container-studio3d",
+        "data": {
+          "content": "Reference"
+        }
+      },
+      "text-0": {
+        "id": "text-0",
+        "type": "text",
+        "parentId": "container-studio3d",
+        "data": {
+          "content": "Make a same-angle reference. In a mesh workflow, select the original as Color and this result as Clay reference."
+        }
+      },
+      "node-field-image": {
+        "id": "node-field-image",
+        "type": "node-field",
+        "parentId": "container-studio3d",
+        "data": {
+          "fieldIdentifier": {
+            "nodeId": "f13a0484-7011-5a99-8aea-c89a0923f7a4",
+            "fieldName": "image"
+          },
+          "showDescription": false
+        }
+      },
+      "node-field-method": {
+        "id": "node-field-method",
+        "type": "node-field",
+        "parentId": "container-studio3d",
+        "data": {
+          "fieldIdentifier": {
+            "nodeId": "f13a0484-7011-5a99-8aea-c89a0923f7a4",
+            "fieldName": "method"
+          },
+          "showDescription": true
+        }
+      },
+      "node-field-size": {
+        "id": "node-field-size",
+        "type": "node-field",
+        "parentId": "container-studio3d",
+        "data": {
+          "fieldIdentifier": {
+            "nodeId": "f13a0484-7011-5a99-8aea-c89a0923f7a4",
+            "fieldName": "size"
+          },
+          "showDescription": false
+        }
+      },
+      "divider-1": {
+        "id": "divider-1",
+        "type": "divider",
+        "parentId": "container-studio3d"
+      },
+      "heading-1": {
+        "id": "heading-1",
+        "type": "heading",
+        "parentId": "container-studio3d",
+        "data": {
+          "content": "CPU relief"
+        }
+      },
+      "node-field-strength": {
+        "id": "node-field-strength",
+        "type": "node-field",
+        "parentId": "container-studio3d",
+        "data": {
+          "fieldIdentifier": {
+            "nodeId": "f13a0484-7011-5a99-8aea-c89a0923f7a4",
+            "fieldName": "strength"
+          },
+          "showDescription": true,
+          "settings": {
+            "type": "integer-field-config",
+            "component": "number-input",
+            "showShuffle": false
+          }
+        }
+      },
+      "divider-2": {
+        "id": "divider-2",
+        "type": "divider",
+        "parentId": "container-studio3d"
+      },
+      "heading-2": {
+        "id": "heading-2",
+        "type": "heading",
+        "parentId": "container-studio3d",
+        "data": {
+          "content": "Qwen Image 2.1"
+        }
+      },
+      "text-2": {
+        "id": "text-2",
+        "type": "text",
+        "parentId": "container-studio3d",
+        "data": {
+          "content": "These settings apply to the optional local model."
+        }
+      },
+      "node-field-profile": {
+        "id": "node-field-profile",
+        "type": "node-field",
+        "parentId": "container-studio3d",
+        "data": {
+          "fieldIdentifier": {
+            "nodeId": "f13a0484-7011-5a99-8aea-c89a0923f7a4",
+            "fieldName": "profile"
+          },
+          "showDescription": true
+        }
+      },
+      "node-field-steps": {
+        "id": "node-field-steps",
+        "type": "node-field",
+        "parentId": "container-studio3d",
+        "data": {
+          "fieldIdentifier": {
+            "nodeId": "f13a0484-7011-5a99-8aea-c89a0923f7a4",
+            "fieldName": "steps"
+          },
+          "showDescription": false,
+          "settings": {
+            "type": "integer-field-config",
+            "component": "number-input",
+            "showShuffle": false
+          }
+        }
+      },
+      "node-field-seed": {
+        "id": "node-field-seed",
+        "type": "node-field",
+        "parentId": "container-studio3d",
+        "data": {
+          "fieldIdentifier": {
+            "nodeId": "f13a0484-7011-5a99-8aea-c89a0923f7a4",
+            "fieldName": "seed"
+          },
+          "showDescription": false,
+          "settings": {
+            "type": "integer-field-config",
+            "component": "number-input",
+            "showShuffle": false
+          }
+        }
+      }
+    },
+    "rootElementId": "container-studio3d"
+  },
+  "nodes": [
+    {
+      "id": "f13a0484-7011-5a99-8aea-c89a0923f7a4",
+      "type": "invocation",
+      "position": {
+        "x": 240,
+        "y": 60
+      },
+      "data": {
+        "id": "f13a0484-7011-5a99-8aea-c89a0923f7a4",
+        "type": "studio3d_clay",
+        "version": "1.2.0",
+        "nodePack": "invoke3d",
+        "label": "3D Studio · Grey Clay Image",
+        "notes": "3D Studio for Invoke by @AdianaLoveless",
+        "inputs": {
+          "image": {
+            "name": "image",
+            "label": "Color image",
+            "description": ""
+          },
+          "method": {
+            "name": "method",
+            "label": "Clay method",
+            "description": "Auto uses local Qwen Image 2.1 on Balanced or higher if installed. Otherwise it uses CPU relief.",
+            "value": "Auto"
+          },
+          "size": {
+            "name": "size",
+            "label": "Reference size",
+            "description": "",
+            "value": "1536"
+          },
+          "strength": {
+            "name": "strength",
+            "label": "CPU relief strength",
+            "description": "Set zero for plain greyscale. Painted markings and shadows may remain.",
+            "value": 60
+          },
+          "profile": {
+            "name": "profile",
+            "label": "GPU profile",
+            "description": "Auto checks total and free memory after Invoke releases cached models.",
+            "value": "Auto"
+          },
+          "steps": {
+            "name": "steps",
+            "label": "Qwen steps",
+            "description": "",
+            "value": 25
+          },
+          "seed": {
+            "name": "seed",
+            "label": "Qwen seed",
+            "description": "",
+            "value": 56
+          },
+          "board": {
+            "name": "board",
+            "label": "",
+            "description": "",
+            "value": "auto"
+          },
+          "metadata": {
+            "name": "metadata",
+            "label": "",
+            "description": ""
+          }
+        },
+        "isOpen": true,
+        "isIntermediate": false,
+        "useCache": false
+      }
+    }
+  ],
+  "edges": []
+}

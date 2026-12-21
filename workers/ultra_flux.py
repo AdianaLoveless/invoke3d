@@ -44,7 +44,10 @@ def _modulate(x, modulation):
 
 
 class Klein:
-    def __init__(self, backbone, adapter, attention):
+    def __init__(self, backbone, adapter, attention, cache_mib=0):
+        # Keep only immutable final projections. No second LoRA application on reuse.
+        self.cached = {}
+        self.cache_bytes = int(cache_mib) * 2**20
         self.base = Weights(backbone)
         self.attention = attention
         self.pairs = {}
@@ -66,6 +69,9 @@ class Klein:
             raise ValueError("Use the released 80-pair UltraTex FLUX.2 albedo LoRA with Klein base 9B")
 
     def _weight(self, name, rows=None):
+        key = (name, None if rows is None else (rows.start, rows.stop, rows.step))
+        if key in self.cached:
+            return self.cached[key]
         w = self.base.get(name + ".weight", rows)
         if name in self.pairs:
             a, b = self.pairs[name]
@@ -73,6 +79,10 @@ class Klein:
             if rows is not None:
                 b = b[rows]
             w.addmm_(b.to("cuda", dtype=_DTYPE), a.to("cuda", dtype=_DTYPE))
+        size = w.untyped_storage().nbytes()
+        if size <= self.cache_bytes:
+            self.cached[key] = w
+            self.cache_bytes -= size
         return w
 
     def _linear(self, x, name):

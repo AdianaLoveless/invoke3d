@@ -172,7 +172,7 @@ def write_glb(path, vertices, normals, faces, uvs, texture, *, flip_v=False):
         {"bufferView": 3, "componentType": 5126, "count": len(uv), "type": "VEC2"},
     ]
     doc = {
-        "asset": {"version": "2.0", "generator": "3D Studio for Invoke 1.1.1 by @AdianaLoveless"}, "scene": 0, "scenes": [{"nodes": [0]}],
+        "asset": {"version": "2.0", "generator": "3D Studio for Invoke 1.2.0 by @AdianaLoveless"}, "scene": 0, "scenes": [{"nodes": [0]}],
         "nodes": [{"name": path.stem, "mesh": 0}],
         "meshes": [{"name": path.stem, "primitives": [{
             "attributes": {"POSITION": 0, "NORMAL": 2, "TEXCOORD_0": 3}, "indices": 1, "material": 0}]}],

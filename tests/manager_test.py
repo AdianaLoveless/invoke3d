@@ -11,7 +11,7 @@ import tempfile
 import httpx
 
 source = Path(__file__).resolve().parents[1]
-if source.name != "invoke3d" or not (source / ".git").is_dir():
+if source.name != "invoke3d" or not (source / ".git").exists():
     raise SystemExit("Run from a local Git clone named invoke3d with a committed working tree.")
 sandbox = Path(tempfile.mkdtemp(prefix="invoke3d-test-")).resolve()
 print("Disposable test folder",sandbox)
@@ -50,17 +50,17 @@ async def verify():
         assert not target.exists()
         response=result(await client.post(route+"/install",json={"source":source.as_uri()}))
         print("Installation",response)
-        assert response["workflows_imported"]==3 and response["name"]=="invoke3d"
+        assert response["workflows_imported"]==8 and response["name"]=="invoke3d"
         items=result(await client.get(route+"/"))["node_packs"]
         pack=next(n for n in items if n["name"]=="invoke3d")
-        assert set(pack["node_types"])=={"studio3d_repaint","studio3d_viewer","studio3d_image_to_mesh"}
+        assert set(pack["node_types"])=={"studio3d_clay","studio3d_repaint","studio3d_viewer","studio3d_image_to_mesh"}
         print("Node types",pack["node_types"])
         ids=json.loads((target/".invokeai_pack_manifest.json").read_text())["workflow_ids"]
-        assert len(set(ids))==3
+        assert len(set(ids))==8
         for wid in ids:
             saved=result(await client.get("/api/v1/workflows/i/"+wid))
             workflow=saved.get("workflow",saved)
-            assert workflow["author"]=="AdianaLoveless" and workflow["version"]=="1.1.1",workflow.keys()
+            assert workflow["author"]=="AdianaLoveless" and workflow["version"]=="1.2.0",workflow.keys()
             print("Workflow",workflow["name"],workflow["author"])
         if target.resolve()!=sandbox/"nodes/invoke3d" or not (target/".git").is_dir():
             raise RuntimeError("Expected disposable local Git clone.")
@@ -83,7 +83,7 @@ async def verify():
         for wid in ids:
             assert (await client.get("/api/v1/workflows/i/"+wid)).status_code==404
         print("Removal",removed)
-        print("PASS local install, three credited workflows, three node types and uninstall")
+        print("PASS local install, eight credited workflows, four node types and uninstall")
 
 
 loop.run_until_complete(verify())

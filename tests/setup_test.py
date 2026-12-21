@@ -41,6 +41,15 @@ class SetupTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 studio.read_settings()
 
+    def test_separate_qwen_folder(self):
+        folder=self.path/"Separate models"
+        paths=studio.settings(dict(asset_root=str(self.asset),qwen=str(folder),cache=str(self.path/"cache")))
+        write_config(paths,self.target)
+        self.assertEqual(studio.read_settings()["qwen"], folder)
+        failures=list(problems(paths, "qwen"))
+        self.assertTrue(any(str(folder/"diffusion_models") in message for message in failures))
+        self.assertFalse(any("VecShape" in message or "ultratex" in message for message in failures))
+
     def test_no_private_settings_in_repo(self):
         paths=studio.settings(dict(asset_root=str(self.asset)))
         with self.assertRaises(ValueError):
@@ -57,7 +66,7 @@ class SetupTests(unittest.TestCase):
 
     def test_byline(self):
         templates=list((ROOT/"workflows").glob("*.json"))
-        self.assertEqual(len(templates),3)
+        self.assertEqual(len(templates),8)
         for path in templates:
             doc=json.loads(path.read_text("utf-8"))
             self.assertEqual(doc["version"],studio.VERSION)
@@ -67,6 +76,9 @@ class SetupTests(unittest.TestCase):
             self.assertEqual(data["version"],studio.VERSION)
             self.assertEqual(data["nodePack"],"invoke3d")
         self.assertIn("@"+studio.AUTHOR,(ROOT/"viewer/index.html").read_text("utf-8"))
+        for filename in ("mesh_worker.py", "texture_preview.py"):
+            self.assertIn("3D Studio for Invoke "+studio.VERSION+" by @"+studio.AUTHOR,
+                          (ROOT/"workers"/filename).read_text("utf-8"))
 
 
 if __name__=="__main__":

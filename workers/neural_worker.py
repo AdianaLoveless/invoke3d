@@ -22,7 +22,8 @@ def run(config):
     context, buffers, ref, policy = prepare(root, config["mesh"], config["image"], out, int(config["view_size"]))
     del context
     views = generate_views(root, buffers, ref, policy, seed=int(config["seed"]), steps=int(config["steps"]),
-                           cache_dir=Path(config["cache"]))
+                           cache_dir=Path(config["cache"]), limit_mib=config.get("texture_limit", 5376),
+                           cache_mib=config.get("texture_cache", 0))
     for i, rgb in enumerate(views.sets[0].images):
         Image.fromarray(rgb.read()).save(out / f"view_{i}.png", compress_level=2)
     if any(key == "comfy" or key.startswith("comfy.") for key in sys.modules):

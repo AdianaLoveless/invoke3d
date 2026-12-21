@@ -80,7 +80,8 @@ def run(config):
     del first, ctx
     views = generate_views(root, second, ref, policy, seed=(int(config["seed"]) + 1) % 2**63,
                            steps=int(config["steps"]), cache_dir=Path(config["cache"]), guided=True,
-                           init_images=initial, keep_masks=keep, denoise=.55)
+                           init_images=initial, keep_masks=keep, denoise=.55,
+                           limit_mib=config.get("texture_limit", 5376), cache_mib=config.get("texture_cache", 0))
     for i in second.plan.active_indices:
         Image.fromarray(views.sets[0].images[i].read()).save(out / f"view_{i + 6}.png", compress_level=2)
     if any(key == "comfy" or key.startswith("comfy.") for key in sys.modules):

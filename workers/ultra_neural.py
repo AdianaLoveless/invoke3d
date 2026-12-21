@@ -39,11 +39,11 @@ def _release(torch, label):
     torch.cuda.reset_peak_memory_stats()
 
 
-def _sample(files, core, attention, pack, text, seed, steps, denoise):
+def _sample(files, core, attention, pack, text, seed, steps, denoise, cache_mib):
     import torch
     from ultra_flux import Klein
 
-    model = Klein(files["backbone"], files["adapter"], attention)
+    model = Klein(files["backbone"], files["adapter"], attention, cache_mib=cache_mib)
     times = core("sampling").schedule(steps, pack.conditions.gbuffer.plan.sample_size,
                                       denoise, pack.init_tokens is not None)
     tensor = core("runtime").tensor_from
@@ -109,7 +109,7 @@ def _decode(core, decoder, pack, values, policy, guided):
 
 
 def generate_views(comfy_root, gbuffer, reference, policy, *, seed=0, steps=4, init_images=None,
-                   keep_masks=None, denoise=1.0, cache_dir=None, guided=False):
+                   keep_masks=None, denoise=1.0, cache_dir=None, guided=False, limit_mib=5376, cache_mib=0):
     """Return an UltraTex ViewCollection with the active cameras of one six-tile rig."""
     files = check_weights(comfy_root)
     if type(steps) is not int or not 1 <= steps <= 100 or type(seed) is not int or not 0 <= seed < 2**63:
@@ -118,6 +118,9 @@ def generate_views(comfy_root, gbuffer, reference, policy, *, seed=0, steps=4, i
         raise ValueError("A partial denoise or keep mask requires initial views")
     if gbuffer.plan.sample_size not in (512, 768, 1024):
         raise ValueError("Choose an UltraTex view size of 512, 768 or 1024")
+    if (type(limit_mib) is not int or type(cache_mib) is not int or not 5376 <= limit_mib <= 17408
+            or not 0 <= cache_mib <= limit_mib - 5376):
+        raise ValueError("Invalid UltraTex memory or weight cache budget.")
     os.environ.update(HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1")
     packages = Path(comfy_root).parent / "python_embeded/Lib/site-packages"
     if str(packages) not in sys.path:
@@ -130,7 +133,8 @@ def generate_views(comfy_root, gbuffer, reference, policy, *, seed=0, steps=4, i
         raise RuntimeError("Neural textures require CUDA. Select Reference texture for a CPU-only bake.")
     device = torch.cuda.current_device()
     total = torch.cuda.get_device_properties(device).total_memory
-    limit = min(5.4 * 2**30, (policy.max_vram_mb or 5530) * 2**20)
+    limit = limit_mib * 2**20
+    print(f"UltraTex budget {limit_mib} MiB, weight cache {cache_mib} MiB", flush=True)
     torch.cuda.set_per_process_memory_fraction(min(limit / total, 1.0), device)
     torch.cuda.reset_peak_memory_stats()
     base = type(gbuffer).__module__.removesuffix(".contracts")
@@ -152,7 +156,7 @@ def generate_views(comfy_root, gbuffer, reference, policy, *, seed=0, steps=4, i
         del encoder
         pack, _ = core("conditions").build_tokens(conditions, policy)
         _release(torch, "encoder")
-        values = _sample(files, core, attention, pack, text, seed, steps, denoise)
+        values = _sample(files, core, attention, pack, text, seed, steps, denoise, int(cache_mib))
         _release(torch, "Klein")
         print("UltraTex decoding texture views", flush=True)
         decoder = TextureVAE(files["vae"], files["foreground"])
