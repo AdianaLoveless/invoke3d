@@ -5,7 +5,7 @@
   "contact": "https://github.com/AdianaLoveless",
   "description": "Use one subject. WTiVo closes the surface, then UltraTex paints a UV base-color map from ten cameras.",
   "tags": "3D, Direct3D, VecShape, TRELLIS.2, Pixal3D, UltraTex, WTiVo, GLB, Watertight + Texture",
-  "notes": "3D Studio for Invoke by @AdianaLoveless. Runs locally. ComfyUI can stay closed.",
+  "notes": "3D Studio for Invoke by @AdianaLoveless. Runs locally in Invoke with private workers.",
   "exposedFields": [],
   "meta": {
     "category": "user",

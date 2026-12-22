@@ -123,7 +123,7 @@ def generate_views(comfy_root, gbuffer, reference, policy, *, seed=0, steps=4, i
         raise ValueError("Invalid UltraTex memory or weight cache budget.")
     os.environ.update(HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1")
     packages = Path(comfy_root).parent / "python_embeded/Lib/site-packages"
-    if str(packages) not in sys.path:
+    if not (Path(comfy_root).parent / ".invoke3d-library").is_file() and str(packages) not in sys.path:
         sys.path.append(str(packages))
     import torch
     from ultra_vae import TextureVAE

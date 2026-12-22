@@ -7,6 +7,17 @@ AUTHOR = "AdianaLoveless"
 VERSION = "1.2.0"
 PACK = Path(__file__).resolve().parent
 REFINER = "ComfyUI-Direct3D-V3-1.1-comfyui_nodes"
+MARKER = ".invoke3d-library"
+
+
+def standalone(root):
+    return Path(root).name.lower() == "assets" and (Path(root).parent / MARKER).is_file()
+
+
+def primary_python(root):
+    if standalone(root):
+        return root.parent / "runtime/Scripts/python.exe"
+    return root.parent / "python_embeded/python.exe"
 
 
 def user_dir():
@@ -48,8 +59,8 @@ def read_settings():
     if not path.exists() and not os.environ.get("INVOKE3D_CONFIG"):
         path = PACK / "studio.json"
     if not path.is_file():
-        raise FileNotFoundError("3D Studio setup is missing. Run Configure.cmd in the invoke3d node pack, "
-                                "then retry. Models are never downloaded automatically.")
+        raise FileNotFoundError("3D Studio setup is missing. Run Install.cmd in the invoke3d node pack "
+                                "or use Configure.cmd for an existing library.")
     try:
         return settings(json.loads(path.read_text(encoding="utf-8-sig")))
     except (ValueError, TypeError) as exc:

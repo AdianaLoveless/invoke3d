@@ -20,7 +20,7 @@ from pathlib import Path
 from PIL import Image, ImageOps
 from .child_job import track
 from .viewer import inspect_glb, write_viewer
-from .studio_paths import read_settings, VERSION, AUTHOR
+from .studio_paths import read_settings, VERSION, AUTHOR, primary_python
 from . import memory
 from .assets import bf16_files, component_files, missing_files
 from .views import CAMERAS, MODES, unpack
@@ -82,7 +82,7 @@ class Runtime:
     def python(self, stage):
         if stage in ("refine", "neural", "diagonal"):
             return self.refiner / ".runtime/Scripts/python.exe"
-        return self.root.parent / "python_embeded/python.exe"
+        return primary_python(self.root)
 
     def check(self, opts, segment, *, reuse=False):
         if opts.resolution not in [0, *STAGES]:
@@ -148,7 +148,8 @@ class Runtime:
                 files += [WORKERS/"ultra_diagonal.py"]
         missing = missing_files(files)
         if missing:
-            raise FileNotFoundError("3D Studio is missing local files. Run Configure.cmd in the node pack. "
+            raise FileNotFoundError("3D Studio is missing local files. Run Install.cmd for the selected features "
+                                    "or Configure.cmd for an existing portable library. "
                                     + " | ".join(missing))
 
 

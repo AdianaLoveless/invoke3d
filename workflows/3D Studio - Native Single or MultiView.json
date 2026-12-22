@@ -5,7 +5,7 @@
   "contact": "https://github.com/AdianaLoveless",
   "description": "Choose TRELLIS.2 for one subject or Pixal3D for a turnaround. Both use staged Direct3D sampling and CPU cleanup.",
   "tags": "3D, Direct3D, VecShape, TRELLIS.2, Pixal3D, UltraTex, WTiVo, GLB, Native Single or MultiView",
-  "notes": "3D Studio for Invoke by @AdianaLoveless. Runs locally. ComfyUI can stay closed.",
+  "notes": "3D Studio for Invoke by @AdianaLoveless. Runs locally in Invoke with private workers.",
   "exposedFields": [],
   "meta": {
     "category": "user",

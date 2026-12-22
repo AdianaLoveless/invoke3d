@@ -10,7 +10,8 @@ def run(config):
     sys.path[:] = [str(Path(__file__).resolve().parent)] + [
         p for p in sys.path if Path(p).resolve() != root
     ]
-    sys.path.append(str(root.parent / "python_embeded/Lib/site-packages"))
+    if not (root.parent / ".invoke3d-library").is_file():
+        sys.path.append(str(root.parent / "python_embeded/Lib/site-packages"))
     from ultra_neural import generate_views, check_weights
     check_weights(root)
     from studio_ultra import prepare

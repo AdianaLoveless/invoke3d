@@ -5,7 +5,7 @@
   "contact": "https://github.com/AdianaLoveless",
   "description": "Make a same-angle reference. In a mesh workflow, select the original as Color and this result as Clay reference.",
   "tags": "3D, clay, relief, Qwen, Direct3D",
-  "notes": "3D Studio for Invoke by @AdianaLoveless. Runs locally. ComfyUI can stay closed.",
+  "notes": "3D Studio for Invoke by @AdianaLoveless. Runs locally in Invoke with private workers.",
   "exposedFields": [],
   "meta": {
     "category": "user",

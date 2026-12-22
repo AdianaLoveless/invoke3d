@@ -50,13 +50,13 @@ async def verify():
         assert not target.exists()
         response=result(await client.post(route+"/install",json={"source":source.as_uri()}))
         print("Installation",response)
-        assert response["workflows_imported"]==8 and response["name"]=="invoke3d"
+        assert response["workflows_imported"]==10 and response["name"]=="invoke3d"
         items=result(await client.get(route+"/"))["node_packs"]
         pack=next(n for n in items if n["name"]=="invoke3d")
         assert set(pack["node_types"])=={"studio3d_clay","studio3d_repaint","studio3d_viewer","studio3d_image_to_mesh"}
         print("Node types",pack["node_types"])
         ids=json.loads((target/".invokeai_pack_manifest.json").read_text())["workflow_ids"]
-        assert len(set(ids))==8
+        assert len(set(ids))==10
         for wid in ids:
             saved=result(await client.get("/api/v1/workflows/i/"+wid))
             workflow=saved.get("workflow",saved)
@@ -83,7 +83,7 @@ async def verify():
         for wid in ids:
             assert (await client.get("/api/v1/workflows/i/"+wid)).status_code==404
         print("Removal",removed)
-        print("PASS local install, eight credited workflows, four node types and uninstall")
+        print("PASS local install, ten credited workflows, four node types and uninstall")
 
 
 loop.run_until_complete(verify())

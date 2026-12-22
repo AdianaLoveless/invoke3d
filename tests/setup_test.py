@@ -66,7 +66,7 @@ class SetupTests(unittest.TestCase):
 
     def test_byline(self):
         templates=list((ROOT/"workflows").glob("*.json"))
-        self.assertEqual(len(templates),8)
+        self.assertEqual(len(templates),10)
         for path in templates:
             doc=json.loads(path.read_text("utf-8"))
             self.assertEqual(doc["version"],studio.VERSION)

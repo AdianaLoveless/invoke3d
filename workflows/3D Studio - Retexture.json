@@ -5,7 +5,7 @@
   "contact": "https://github.com/AdianaLoveless",
   "description": "Choose the original preview and a new reference from the front. This creates a separate export.",
   "tags": "3D, UltraTex, texture, viewer, GLB",
-  "notes": "3D Studio for Invoke by @AdianaLoveless. Runs locally. ComfyUI can stay closed.",
+  "notes": "3D Studio for Invoke by @AdianaLoveless. Runs locally in Invoke with private workers.",
   "exposedFields": [],
   "meta": {
     "category": "user",

@@ -146,7 +146,7 @@ class MultiViewTests(unittest.TestCase):
         sys.path.insert(0,str(Path(pkg.__path__[0])/"examples"))
         from build_workflows import build, ROOT
         produced=dict(build())
-        self.assertEqual(len(produced),8)
+        self.assertEqual(len(produced),10)
         for title, template in produced.items():
             path=ROOT/"workflows"/f"3D Studio - {title}.json"
             self.assertEqual(json.loads(path.read_text("utf-8")),template)

@@ -1,0 +1,54 @@
+name: Bug report
+description: Report an install, workflow, export or viewer problem
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Issues are public. Remove account names, local paths, tokens, private prompts and image metadata.
+        Please leave out model files, the full settings file, private images and signed download URLs.
+  - type: input
+    id: versions
+    attributes:
+      label: 3D Studio and InvokeAI versions
+      placeholder: 1.2.0-beta.1 on InvokeAI 7.0.1
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Windows version, GPU, VRAM, NVIDIA driver and system RAM
+    validations:
+      required: true
+  - type: dropdown
+    id: setup
+    attributes:
+      label: Installation profile
+      options:
+        - Starter
+        - Direct3D
+        - Standard
+        - Full
+        - Existing portable assets
+        - Unknown or setup failed
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Include the workflow, GPU profile, resolution and any changed controls. For setup, mention ZIP or source and whether files were downloaded or imported.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What did you expect and what happened?
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Short redacted error excerpt
+      description: Include the first error and the stage that failed.
+      render: text

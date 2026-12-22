@@ -1,28 +1,31 @@
 # 3D Studio for Invoke
 
-**By [@AdianaLoveless](https://github.com/AdianaLoveless)** · 1.2.0 · Community node pack for InvokeAI 7 · Windows x64 / NVIDIA
+**By [@AdianaLoveless](https://github.com/AdianaLoveless)** · v1.2.0-beta.1 · Community node pack for InvokeAI 7 · Windows x64 / NVIDIA
 
-Create a 3D model from one image or four matching views, paint a saved mesh, and inspect it in an offline viewer. Invoke owns the queue and gallery. The plugin reads local model files and runs one isolated worker at a time. ComfyUI can stay closed.
+Turn a picture into a textured **GLB** directly from an Invoke workflow. You can also supply four matching views, repaint an existing mesh or inspect it in an offline 3D viewer. Invoke manages the queue and gallery. The pack runs each stage locally in a separate worker. **No ComfyUI installation is required.**
 
-![3D Studio displaying a teal ceramic trefoil with gold and ivory inlay](docs/viewer.png)
+![Cinderback, a horned turtle, seen from three angles after reference painting](docs/cinderback-texture.png)
 
-*The screenshot shows an original procedural viewer demo. It illustrates the controls and material display. The generator is in [examples](examples/make_demo.py).*
+**Cinderback** · Three views of one mesh from the standalone queue test. The input was a single image generated in Invoke with [Krea 2 Turbo](https://huggingface.co/krea/Krea-2-Turbo). VecShape built the shape, Direct3D-V3 1.1 refined it using Meta DINOv3, and CPU Reference painting projected the colors. [See the unpainted mesh](docs/cinderback-clay.png) · [Test settings and limitations](docs/BUILD.md#standalone-verification)
 
-## Before installing
+## Make your first model
 
-This release is for Windows users with the **external model files and compatible Python runtimes** described in [Setup](docs/SETUP.md). It reuses libraries in a portable ComfyUI-style installation. The pack does not start a ComfyUI server, install Python packages into Invoke or download weights. Check [model terms](CREDITS.md) before use. The optional UltraTex route uses a FLUX.2 Klein base 9B checkpoint under a non-commercial license.
+Start with **Starter** for one-image generation without a gated download. You need Windows x64, Python 3.12 x64, an NVIDIA GPU with a CUDA 12.8 capable driver and about 22 GiB of free disk space. We tested InvokeAI 7.0.1 on an RTX 4060 with 8 GB VRAM and 32 GB system RAM.
 
-1. **Recommended on Windows** — use the packaged ZIP. Close Invoke. Extract the single **invoke3d** folder to Invoke's **nodes** directory. Check that **nodes/invoke3d/__init__.py** exists. Avoid a second copy with the same invocation IDs. Review the code and bundled native extensions before installation. See [rebuild instructions](docs/BUILD.md).
-2. Open **invoke3d** and run **Configure.cmd**. Select **full** for all three mesh engines and WTiVo, or **standard** for the existing VecShape installation. Qwen Image 2.1 is optional. Settings stay in the Windows profile. Only the selected components are checked when a job starts.
-3. Start Invoke. Use **Workflow → … → Import from JSON** to select **workflows/3D Studio - Low VRAM.json**. Choose a single subject, set **3D viewer** to **Open on this PC** if desired, and click **Invoke**. Save the original gallery item to reopen or repaint it later.
+1. Start Invoke once, then close it. Extract **invoke3d-v1.2.0-beta.1-windows-x64.zip** from GitHub Releases. Keep the **invoke3d** folder intact. For a source checkout, follow the [standalone guide](docs/STANDALONE.md).
+2. Run **invoke3d/Install.cmd**. Point it to the Invoke data folder containing **invokeai.yaml**. Select **Starter** and a separate library folder. Review the download plan and [third-party terms](docs/THIRD_PARTY.md) before accepting. The ZIP includes [native extensions](docs/BUILD.md) and excludes pretrained models. Setup downloads dependencies and weights into a private library outside Invoke.
+3. Restart Invoke. Choose **Workflow → … → Import from JSON** and open **nodes/invoke3d/workflows/3D Studio - Starter.json**. Select one complete subject on a plain background. Click **Invoke**.
+4. Find the three-view preview in the gallery. Open the dated folder under **outputs/3DStudio** for your GLB and **Viewer.html**. Keep the gallery item and folder to reopen or repaint the model.
 
-**Upgrading from 1.1** — stop Invoke. Back up the old pack outside **nodes** and install the new folder in its place. The existing per-user settings, node identifiers and gallery links still work. Reimport the new templates to see the new fields. Old personal copies keep their original form layouts. For Git installations see the [Windows removal note](docs/SETUP.md#troubleshooting-and-removal).
+**Want refinement or neural textures?** The [installer profiles](docs/STANDALONE.md#pick-a-profile) determine which tools you have. Direct3D and higher require access to a gated Meta encoder. Standard and Full include UltraTex with a non-commercial FLUX.2 Klein base 9B checkpoint. The GPU profile in Invoke only sets memory budgets. It cannot install missing tools.
+
+**Upgrading?** Close Invoke and move the old pack outside **nodes** before installing. Reimport templates to see new fields. Existing personal copies keep their original form layouts. See [recovery and removal](docs/STANDALONE.md#recovery-upgrades-and-removal) or [existing portable installations](docs/SETUP.md).
 
 ## What to expect
 
 Use a full, unobstructed subject against a simple background. A transparent PNG can bypass background removal. An optional clay image guides refinement. For an accurate back or side shape, supply a turnaround. A single reference leaves unseen surfaces to the model.
 
-On one RTX 4060 8 GB, the earlier six-view reference run with 1024 refinement, a 2048 map and two million triangles took about 12 minutes. Whole-card use reached 6,099 MiB in three-second samples. See the [1.2 test results](docs/BUILD.md#what-was-measured-in-12) for four-view generation and ten-view painting. Actual peak memory can vary by input and system. The package includes compiled Windows x64 workers. Other platforms and smaller GPUs are untested.
+**Beta coverage.** Cinderback took about six minutes of worker time on the test PC with 512 refinement, 200,000 triangles and a 1024 texture. That run used verified local weights. Separate worker tests covered TRELLIS.2, four-view Pixal3D, WTiVo CPU cleanup and six-view UltraTex Draft. See [tested settings and limits](docs/BUILD.md#standalone-verification) before trying higher quality settings. Testing on other PCs is welcome.
 
 ## Workflows
 
@@ -30,7 +33,9 @@ If the templates do not appear, open **Workflow → … → Import from JSON** a
 
 | Workflow | What to give it | What it does |
 | --- | --- | --- |
-| [Grey Clay Image](workflows/3D%20Studio%20-%20Grey%20Clay%20Image.json) | A color image. | Saves a same-view reference in the gallery. Choose CPU relief or Qwen Image 2.1. Use the original color image and this separate clay guide in a generation workflow. |
+| [Starter](workflows/3D%20Studio%20-%20Starter.json) | One image. | Builds a VecShape mesh, projects colors from the reference and saves a viewer. |
+| [Direct3D](workflows/3D%20Studio%20-%20Direct3D.json) | One image, optional clay guide. | Adds 1024 Direct3D refinement with reference painting. |
+| [Grey Clay Image](workflows/3D%20Studio%20-%20Grey%20Clay%20Image.json) | A color image. | Saves a same-view CPU relief image in the gallery. Use the original color image and this separate clay guide in a generation workflow. |
 | [Full Quality](workflows/3D%20Studio%20-%20Full%20Quality.json) | One image, optional clay guide. | TRELLIS.2, three Direct3D grids up to 1536, staged LCM at 15 steps, WTiVo and a second raw GLB. Switch to VecShape if preferred. |
 | [Pixal3D MultiView](workflows/3D%20Studio%20-%20Pixal3D%20MultiView.json) | Four views of the same object. | Uses all views during base generation and Direct3D refinement, then runs WTiVo. |
 | [Low VRAM](workflows/3D%20Studio%20-%20Low%20VRAM.json) | A color image of one complete subject. A clay view at the same angle is optional. | Builds a mesh, refines it at 512 and 1024, cleans it, paints it from six views, and saves the GLB, preview and viewer. |
@@ -49,13 +54,15 @@ The strip splitter looks for three blank gutters and otherwise uses equal widths
 
 ### Grey Clay Image
 
-**CPU relief** preserves the original silhouette and emphasizes local luminance differences. It may retain printed patterns or shadows. **Qwen Image 2.1** uses an image editing model to reinterpret the material, which can change details. Auto picks CPU relief on Low VRAM or if Qwen is unconfigured. Explicitly selecting Qwen requires the three [optional files](docs/SETUP.md#qwen-image-21). Its external model license is for research and evaluation. The generator is independent of this helper, so a matching existing clay image also works.
+**CPU relief** preserves the original silhouette and emphasizes local luminance differences. It may retain printed patterns or shadows. Auto uses CPU relief on standalone installations. The optional [Qwen Image 2.1 editor](docs/SETUP.md#qwen-image-21) requires a separately configured legacy environment. It can change details. A matching existing clay image also works.
 
 ## Choose a texture
 
+On Starter and Direct3D installations, switch **Retexture** to **Reference** before running it. UltraTex needs Standard or Full.
+
 | Texturing | Use it for |
 | --- | --- |
-| UltraTex · 6 views · 1024 | Default in both painting workflows. Six generated views and a 2048 × 2048 color map. |
+| UltraTex · 6 views · 1024 | Default in Low VRAM and Retexture. Six generated views and a 2048 × 2048 color map. |
 | UltraTex · 10 views · 1024 | Adds four guided diagonal views after the first pass. Useful on folds, overhangs and limbs. Costs more time. |
 | UltraTex · Quick · 512 | Six lower-resolution views for faster tests. Try a 1024 map. |
 | Reference · CPU | Projects visible colors and estimates hidden areas from nearby colors and surface details. Thin features and the back can smear. A transparent cutout also skips GPU background removal in Auto mode. |
@@ -67,9 +74,15 @@ The GLB contains UV coordinates and an embedded sRGB base-color texture. Shading
 
 ## Inspect without running another model
 
+Invoke keeps a still preview in the gallery. A separate WebGL 2 tab lets you rotate and inspect the mesh without modifying Invoke's interface or keeping a server running.
+
+![The offline viewer displaying a teal ceramic trefoil with gold and ivory inlay](docs/viewer.png)
+
+*This viewer demonstration uses the [procedural trefoil](examples/make_demo.py).*
+
 **Save Viewer.html** writes a self-contained interactive preview. Double-click it in the export folder. Choose **Open on this PC** to launch a browser tab automatically after generation. Automatic launch is limited to local loopback Invoke sessions, with an administrator account in multiuser mode. You can always open the saved file yourself. **Off** skips building a viewer.
 
-The offline viewer uses WebGL 2 in a separate browser tab. It needs no web service. The initial view targets 200,000 triangles with a map up to 1536 pixels. The final GLB keeps its full detail.
+The initial view targets 200,000 triangles with a map up to 1536 pixels. The final GLB keeps its full detail.
 
 - Drag to orbit, right-drag to pan, scroll or pinch to zoom, and press **F** to reset. Turn on automatic rotation with the spin button or the space bar.
 - Switch between Texture, Clay and Wire. Try Unlit to see baked colors without the studio lighting. Click the map thumbnail to inspect the UV layout. The camera button saves a PNG of the current view.
@@ -101,4 +114,4 @@ These are scheduling targets. The tested GPU is an 8 GB RTX 4060. Higher profile
 
 The asset folder contains the named GLB, **Preview.png**, **Settings.json**, **Gallery.json**, and the enabled **BaseColor.png**, **Viewer.html** and raw GLB outputs. Settings records all options, stage times and warnings. If a texture worker fails after a new mesh is complete, the gallery keeps the clay result. Retry with Retexture. For a missing dependency, run the setup check or choose Reference or Off. Find logs under **outputs/3DStudio/_logs**.
 
-See the [setup and recovery guide](docs/SETUP.md), [build and test instructions](docs/BUILD.md), [change log](CHANGELOG.md), [credits](CREDITS.md) and [GPL-3.0-only license](LICENSE).
+See the [setup and recovery guide](docs/STANDALONE.md), [build and test instructions](docs/BUILD.md), [change log](CHANGELOG.md), [credits](CREDITS.md), [third-party terms](docs/THIRD_PARTY.md) and [GPL-3.0-only license](LICENSE).

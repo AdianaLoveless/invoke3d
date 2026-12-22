@@ -1,16 +1,18 @@
-# Set up 3D Studio
+# Existing portable installations
+
+**New installation?** Follow [standalone setup](STANDALONE.md) to create private workers and download the assets. This page covers the older portable layout. Use **Configure.cmd** only if you intend to point the pack at an existing portable library. Both methods use the same per-user settings file by default.
 
 ## What the ZIP provides
 
-The pack includes four Invoke nodes, eight workflows, an offline WebGL viewer, CPU mesh and texture tools and local adapters. Supply model files and Python runtimes separately. The development system used InvokeAI 7.0.1 on Windows x64, an RTX 4060 with 8 GB VRAM, 32 GB system RAM and two Python 3.12.10 workers. Keep space for temporary data and the compiler cache. High-detail meshes, WTiVo and large source images can require substantial additional system RAM. A GPU profile is a scheduling target, not a whole-system limit.
+The pack includes four Invoke nodes, ten workflows, an offline WebGL viewer, CPU mesh and texture tools and local adapters. The development system used InvokeAI 7.0.1 on Windows x64, an RTX 4060 with 8 GB VRAM, 32 GB system RAM and two Python 3.12.10 workers. Keep space for temporary data and the compiler cache. High-detail meshes, WTiVo and large source images can require substantial additional system RAM. A GPU profile controls worker memory budgets. Other applications also use VRAM.
 
 **Already using the PixelArtistry low-VRAM setup?** Keep its portable installation. Close ComfyUI to free GPU memory. Check for the extra DINOv2 and UltraTex files below. Go to **Configure**. The Invoke plugin never sends a workflow to ComfyUI.
 
-**Starting without the assets?** Obtain the runtime and components separately from the upstream projects. The directory names below are part of the interface. Use only trusted code and checkpoints. Some publishers require accounts, acceptance of terms or separate commercial permission. Do not enter model-host credentials in the plugin. It only reads local files.
+Some publishers require accounts, acceptance of terms or separate commercial permission. Check the [third-party terms](THIRD_PARTY.md) before use. Keep model-host credentials out of the plugin.
 
 ## Configure
 
-1. Install [the pack](../README.md) into Invoke's nodes directory. Keep the folder name **invoke3d**. Do not nest another copy under it.
+1. Close Invoke. Move any old pack outside **nodes** and copy the extracted **invoke3d** folder to **nodes/invoke3d** in the data folder containing **invokeai.yaml**. Do not nest another copy under it.
 2. Open **Configure.cmd**. Point it at the portable folder containing **python_embeded** and **ComfyUI**, or directly at the **ComfyUI** folder. Choose the directory that contains the separate DINOv2 Large model and config if needed. Leave it empty to use **models/facebook/dinov2-large**.
 3. Choose **full** for the three base engines, WTiVo, INT8 refinement and UltraTex. The optional Qwen and BF16 files get separate checks. On an existing VecShape installation use **standard**. Confirm the paths to save. The next job reads them. A check profile controls file validation only. Choose a GPU profile in the workflow itself.
 4. In Invoke, open **3D Studio · Low VRAM**. Start at 1024 with a single object. On a partial install, set the workflow options to match the available features. A profile only changes what the checker looks for.
@@ -20,7 +22,7 @@ The pack includes four Invoke nodes, eight workflows, an offline WebGL viewer, C
 
 | Profile | What it checks | Workflow settings |
 | --- | --- | --- |
-| full | Standard plus TRELLIS.2, Pixal3D and WTiVo | All eight templates using INT8 and CPU relief |
+| full | Standard plus TRELLIS.2, Pixal3D and WTiVo | All ten templates using INT8 and CPU relief |
 | standard | VecShape, Direct3D 512/1024/1536 and UltraTex | Existing 1.1 features |
 | geometry | VecShape, Direct3D and CPU tools | Set texturing to Off or Reference |
 | base | VecShape and CPU tools | Choose VecShape only with Off or Reference |

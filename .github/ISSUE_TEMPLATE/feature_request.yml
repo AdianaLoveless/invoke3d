@@ -1,0 +1,22 @@
+name: Feature request
+description: Suggest a change to the Invoke workflow or viewer
+title: "[Idea] "
+body:
+  - type: textarea
+    id: task
+    attributes:
+      label: What are you trying to make?
+      description: Describe your current workflow and where you get stuck. Leave out private project details.
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: What would help?
+      description: Include an example of the input and expected result if possible.
+    validations:
+      required: true
+  - type: input
+    id: budget
+    attributes:
+      label: GPU, VRAM and installation profile if relevant

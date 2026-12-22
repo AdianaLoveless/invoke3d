@@ -5,7 +5,7 @@
   "contact": "https://github.com/AdianaLoveless",
   "description": "Start with one subject. TRELLIS.2 builds the shape. Staged refinement, WTiVo and the raw export are enabled.",
   "tags": "3D, Direct3D, VecShape, TRELLIS.2, Pixal3D, UltraTex, WTiVo, GLB, Full Quality",
-  "notes": "3D Studio for Invoke by @AdianaLoveless. Runs locally. ComfyUI can stay closed.",
+  "notes": "3D Studio for Invoke by @AdianaLoveless. Runs locally in Invoke with private workers.",
   "exposedFields": [],
   "meta": {
     "category": "user",

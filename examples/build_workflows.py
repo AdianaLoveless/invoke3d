@@ -1,4 +1,4 @@
-"""Rebuild the eight local Invoke workflow templates. No external installation required."""
+"""Rebuild the local Invoke workflow templates. No external installation required."""
 from pathlib import Path
 import json
 import sys
@@ -46,6 +46,10 @@ FIELDS = {
     "seed": ("Qwen seed", 56, ""),
 }
 GEN = [
+    ("Starter", "One complete subject. VecShape builds the base mesh. Reference painting projects the original colors. Leave refinement and watertight cleanup off for Starter.",
+     dict(detail="VecShape only", texture="Reference")),
+    ("Direct3D", "One complete subject. Refine VecShape at 1024 with Direct3D, then project the original colors. Leave watertight cleanup off for the Direct3D profile.",
+     dict(detail="1024", texture="Reference")),
     ("Low VRAM", "Start with one complete subject. The low-memory preset uses VecShape, 1024 refinement and six texture views.",
      dict(profile="Low VRAM", texture="UltraTex")),
     ("Full Quality", "Start with one subject. TRELLIS.2 builds the shape. Staged refinement, WTiVo and the raw export are enabled.",
@@ -102,7 +106,7 @@ def template(name, kind, label, description, sections, values, tags):
                           label="3D Studio · "+label, notes=credit, inputs=inputs, isOpen=kind!="image_to_mesh",
                           isIntermediate=False, useCache=False))
     return dict(name="3D Studio · "+name, author=AUTHOR, version=VERSION, contact=BASE,
-                description=description, tags="3D, " + tags, notes=credit + ". Runs locally. ComfyUI can stay closed.",
+                description=description, tags="3D, " + tags, notes=credit + ". Runs locally in Invoke with private workers.",
                 exposedFields=[], meta=dict(category="user", version="3.0.0"),
                 form=dict(elements=elements, rootElementId=root), nodes=[node], edges=[])
 

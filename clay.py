@@ -6,6 +6,7 @@ import uuid
 from PIL import Image, ImageFilter, ImageOps
 
 from . import memory
+from .studio_paths import standalone
 from .assets import component_files, missing_files
 from .pipeline import Runtime, gpu_slot, worker, WORKERS
 
@@ -39,6 +40,8 @@ def relief(image, strength, size):
 
 
 def qwen_missing(rt):
+    if standalone(rt.root):
+        raise FileNotFoundError("Standalone clay uses CPU relief. Select Auto or CPU relief.")
     files = [rt.python("clay"), WORKERS/"clay_worker.py", WORKERS/"clay_prompt.txt",
              *component_files(rt.root, "qwen", qwen=rt.qwen)]
     return missing_files(files)

@@ -8,7 +8,7 @@ import sys
 import tempfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from studio_paths import PACK, REFINER, VERSION, config_file, read_settings, settings
+from studio_paths import PACK, REFINER, VERSION, config_file, read_settings, settings, primary_python, standalone
 from assets import bf16_files, component_files
 import memory
 
@@ -31,7 +31,7 @@ def problems(paths, profile="full", verify=False, alpha=False):
     workers = PACK / "workers"
     if sys.platform != "win32" or os.environ.get("PROCESSOR_ARCHITECTURE","").lower() not in ("amd64","x86"):
         yield "This build targets Windows x64 with an NVIDIA GPU."
-    required = [root.parent / "python_embeded/python.exe", workers / "proxy_meshopt.dll",
+    required = [primary_python(root), workers / "proxy_meshopt.dll",
                 PACK / "viewer/app.js", PACK / "viewer/render.js", PACK / "viewer/index.html",
                 PACK / "viewer/style.css"]
     if profile not in ("viewer", "qwen", "wtivo"):
@@ -96,8 +96,9 @@ def problems(paths, profile="full", verify=False, alpha=False):
         required += [models / name for name in (
             "diffusion_models/flux-2-klein-base-9b-Q4_0.gguf", "text_encoders/Qwen3-8B-Q6_K.gguf",
             "vae/flux2-vae.safetensors", "loras/ultratex_flux2.safetensors", "ultratex/ultratex_flux2_decoder.pt")]
-        if not (root.parent / "python_embeded/Lib/site-packages/gguf").is_dir():
-            yield "Missing gguf in the portable Python runtime."
+        packages = direct / ".runtime" if standalone(root) else root.parent / "python_embeded"
+        if not (packages / "Lib/site-packages/gguf").is_dir():
+            yield "Missing gguf in the texture runtime."
     for path in dict.fromkeys(required):
         if not populated(path):
             yield f"Missing or empty file {path}"

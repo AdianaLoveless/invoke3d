@@ -5,7 +5,7 @@
   "contact": "https://github.com/AdianaLoveless",
   "description": "Start with one complete subject. The low-memory preset uses VecShape, 1024 refinement and six texture views.",
   "tags": "3D, Direct3D, VecShape, TRELLIS.2, Pixal3D, UltraTex, WTiVo, GLB, Low VRAM",
-  "notes": "3D Studio for Invoke by @AdianaLoveless. Runs locally. ComfyUI can stay closed.",
+  "notes": "3D Studio for Invoke by @AdianaLoveless. Runs locally in Invoke with private workers.",
   "exposedFields": [],
   "meta": {
     "category": "user",
